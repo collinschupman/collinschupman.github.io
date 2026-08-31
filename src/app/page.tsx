@@ -4,7 +4,6 @@ import { useState } from 'react'
 import ProjectsGrid from '@/components/ProjectsGrid'
 import ActivitiesGrid from '@/components/ActivitiesGrid'
 import MusicGrid from '@/components/MusicGrid'
-import BlogGrid from '@/components/BlogGrid'
 
 const profileImages = ['/profile.jpg', '/profile2.jpeg', '/profile4.jpg', '/profile5.jpeg', '/profile6.jpeg']
 
@@ -112,15 +111,19 @@ export default function Home() {
           <div>
             <div style={{ marginBottom: '3rem' }}>
               <h2 className="text-2xl font-bold mb-4">Connect</h2>
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <a href="mailto:collinschupman@gmail.com" className="hover:opacity-70 transition text-blue-600 hover:text-blue-800 hover:underline" title="Email">
+              <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                <a href="mailto:collinschupman@gmail.com" className="hover:opacity-70 transition text-blue-600 hover:text-blue-800" title="Email" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
                   Email
                 </a>
-                <a href="https://www.linkedin.com/in/cschupman/" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition text-blue-600 hover:text-blue-800 hover:underline" title="LinkedIn">
+                <a href="https://www.linkedin.com/in/cschupman/" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition text-blue-600 hover:text-blue-800" title="LinkedIn" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                  </svg>
                   LinkedIn
-                </a>
-                <a href="https://discord.com/users/collinschupman" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition text-blue-600 hover:text-blue-800 hover:underline" title="Discord">
-                  Discord
                 </a>
               </div>
             </div>
@@ -128,19 +131,19 @@ export default function Home() {
               <h2 className="text-2xl font-bold mb-4">About me</h2>
               <div className="text-base text-gray-700 leading-relaxed" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 <p>
-                  Hi, I'm an audio programmer and musician with a deep interest in audio technology across games, tools, and creative software.
+                  Hi, I'm a creative technologist and musician with a deep interest in video games and technology that empowers creativity.
                 </p>
                 <p>
-                  I live in Los Angeles and work as a Senior Audio Programmer at <a href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Riot Games</a> on Unpublished R&amp;D, where I focus on audio rendering, game audio systems, pipelines and tooling, and cross-platform development. Alongside my work in games, I'm an active musician and wear many hats in my band, <a href="https://noexitsla.bandcamp.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">No Exits</a>.
+                  I live in Los Angeles and currently work at <a href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Riot Games</a> on an Unpublished R&amp;D title.
                 </p>
                 <p>
-                  Before working in games, I spent several years developing audio plugins and desktop audio software at <a href="https://output.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Output, Inc.</a> Prior to that, I served as the programming lead on interactive exhibitions for <a href="https://futurecitieslab.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Future Cities Labs</a>, and earlier worked as a contractor for Float Hybrid (now defunct) and <a href="https://www.yeti.co/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Yeti LLC</a>. I began my career as an audio programming intern at Gas Powered Games (now defunct).
+                  Before working in games, I engineered audio technology for the Call of Duty franchise at <a href="https://www.highmoon.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">High Moon Studios</a> for a couple of years. I also engineered audio plugins and desktop audio software at <a href="https://output.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Output, Inc.</a> Prior to that, I built interactive exhibition systems for <a href="https://futurecitieslab.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Future Cities Labs</a>, developed iOS applications at <a href="https://www.yeti.co/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Yeti LLC</a>, and tutored mathematics. I began my career as an audio engineer at Gas Powered Games (now defunct).
                 </p>
                 <p>
-                  I earned my bachelor's degree from the University of Washington's <a href="https://dxarts.washington.edu/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Digital Arts and Experimental Media (DXARTS)</a> program, with a focus on audio programming, mechatronics, and general computer science.
+                  I earned my bachelor's degree from the University of Washington's <a href="https://dxarts.washington.edu/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Digital Arts and Experimental Media (DXARTS)</a> program, with a focus on audio programming, music, mechatronics, and general computer science.
                 </p>
                 <p>
-                  I have a proven track record of shipping high-performance audio software used by millions of players and creators. My expertise includes C++, real-time audio systems, digital signal processing, game programming, audio tooling, cross-platform applications, and audio plugin development. I'm comfortable working on, and making decisions for, projects operating at a billion-dollar scale.
+                  I wear many hats across engineering, design, QA, product and business to ship products of great value to customers.
                 </p>
               </div>
             </div>
@@ -187,38 +190,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section Divider */}
-      <div className="mx-auto section-divider" style={{ maxWidth: '1280px' }}>
-        <div style={{ height: '1px', background: 'linear-gradient(to right, transparent, #e5e7eb 20%, #e5e7eb 80%, transparent)' }}></div>
-      </div>
 
-      {/* Blog Section */}
-      <section id="blog" className="py-32 bg-white" style={{ marginTop: '120px' }}>
-        <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4rem' }}>
-            <h2 className="text-3xl font-bold tracking-tight">Blog:</h2>
-            <a 
-              href="/blog"
-              style={{
-                color: '#2563eb',
-                textDecoration: 'none',
-                fontSize: '1rem',
-                fontWeight: 600,
-                transition: 'color 0.2s'
-              }}
-              className="view-all-link"
-            >
-              View All Posts →
-            </a>
-          </div>
-          <BlogGrid />
-        </div>
-      </section>
-
-      {/* Section Divider */}
-      <div className="mx-auto section-divider" style={{ maxWidth: '1280px' }}>
-        <div style={{ height: '1px', background: 'linear-gradient(to right, transparent, #e5e7eb 20%, #e5e7eb 80%, transparent)' }}></div>
-      </div>
 
       {/* Press Section */}
       <section id="press" className="py-32" style={{ marginTop: '120px' }}>
@@ -226,6 +198,25 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-center tracking-tight" style={{ marginBottom: '4rem' }}>Press:</h2>
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
             <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+              <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
+                <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', marginBottom: '1rem' }}>
+                  <iframe
+                    src="https://www.youtube.com/embed/KOjUDyuSC70"
+                    title="More Modern Warfare 4 Gameplay - Sound Design & Proximity Chat"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+                  />
+                </div>
+                <a
+                  href="https://www.youtube.com/watch?v=KOjUDyuSC70"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 hover:text-blue-800 hover:underline transition text-lg"
+                >
+                  More Modern Warfare 4 Gameplay - Sound Design &amp; Proximity Chat
+                </a>
+              </li>
               <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
                 <a 
                   href="https://www.callofduty.com/blog/2024/10/call-of-duty-black-ops-6-dynamic-soundscape-audio-intel" 
@@ -257,25 +248,6 @@ export default function Home() {
                 </a>
               </li>
               <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
-                <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', marginBottom: '1rem' }}>
-                  <iframe
-                    src="https://www.youtube.com/embed/KOjUDyuSC70"
-                    title="More Modern Warfare 4 Gameplay - Sound Design & Proximity Chat"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
-                  />
-                </div>
-                <a
-                  href="https://www.youtube.com/watch?v=KOjUDyuSC70"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-800 hover:underline transition text-lg"
-                >
-                  More Modern Warfare 4 Gameplay - Sound Design &amp; Proximity Chat
-                </a>
-              </li>
-              <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
                 <a
                   href="https://www.destroyexist.com/2021/06/no-exits-modernized.html" 
                   target="_blank" 
@@ -300,37 +272,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section Divider */}
-      <div className="mx-auto section-divider" style={{ maxWidth: '1280px' }}>
-        <div style={{ height: '1px', background: 'linear-gradient(to right, transparent, #e5e7eb 20%, #e5e7eb 80%, transparent)' }}></div>
-      </div>
-
-      {/* Currently Section */}
-      <section id="currently" className="py-32 bg-white" style={{ marginTop: '120px' }}>
-        <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
-          <h2 className="text-3xl font-bold text-center tracking-tight" style={{ marginBottom: '4rem' }}>Currently:</h2>
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
-                <span style={{ fontWeight: 600, color: '#374151' }}>Reading: </span>
-                <span style={{ color: '#4b5563' }}>Game Engine Architecture</span>
-              </li>
-              <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
-                <span style={{ fontWeight: 600, color: '#374151' }}>Watching: </span>
-                <span style={{ color: '#4b5563' }}>Twin Peaks: Season 2</span>
-              </li>
-              <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
-                <span style={{ fontWeight: 600, color: '#374151' }}>Playing: </span>
-                <span style={{ color: '#4b5563' }}>Death Stranding 2: On the Beach</span>
-              </li>
-              <li>
-                <span style={{ fontWeight: 600, color: '#374151' }}>Listening To: </span>
-                <span style={{ color: '#4b5563' }}>PVA: No More Like THis</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }
