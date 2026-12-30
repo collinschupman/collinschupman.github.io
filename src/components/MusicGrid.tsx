@@ -1,56 +1,50 @@
-'use client'
-
-import MusicCard from './MusicCard'
+import { recognition } from '@/data/recognition'
+import PortfolioCard from './PortfolioCard'
+import VideoPreview from './VideoPreview'
 
 const music = [
   {
-    title: 'Utopian Voids Fall 2025 Compilation',
-    description: 'No Exits featured on this compilation',
-    image: '/utopianVoidsComp.png',
-    link: 'https://utopianvoids.bandcamp.com/album/fall-2025-compilation',
+    title: 'Patience',
+    description: 'No Exits · Utopian Voids Fall 2025 Compilation',
+    image: '/utopianVoidsComp.webp',
+    link: 'https://utopianvoids.bandcamp.com/track/patience',
     year: '2025',
   },
   {
     title: 'Modernized',
-    description: 'Single track from No Exits',
-    image: '/noexitsModernized.png',
+    description: 'No Exits · Single',
+    image: '/noexitsModernized.webp',
     link: 'https://noexitsla.bandcamp.com/track/modernized',
+    recognition: recognition.modernized,
     year: '2021',
   },
   {
     title: 'No Exits EP',
-    description: 'Full EP from No Exits',
-    image: '/noexitsEp1.png',
+    description: 'No Exits · EP',
+    image: '/noexitsEp1.webp',
     link: 'https://noexitsla.bandcamp.com/album/no-exits-ep',
+    recognition: recognition.noExitsEP,
     year: '2020',
   },
   {
     title: 'Shapes',
-    description: 'Single track from No Exits',
-    image: '/shapes.png',
+    description: 'No Exits · Single',
+    image: '/shapes.webp',
     link: 'https://noexitsla.bandcamp.com/track/shapes',
-    year: '',
-  },
-  {
-    title: 'Kingling',
-    description: 'Indie Rock EP - bass, guitar, and lyrics',
-    image: '/kingling.png',
-    link: 'https://kingling.bandcamp.com/album/kingling',
-    year: '2016',
+    recognition: recognition.shapes,
+    year: '2019',
   },
 ]
 
 export default function MusicGrid() {
   return (
-    <div style={{ 
-      display: 'grid', 
-      gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', 
-      gap: '2rem', 
-      justifyContent: 'center' 
-    }}>
-      {music.map((item, index) => (
-        <MusicCard key={index} {...item} />
-      ))}
-    </div>
+    <>
+      <div className="portfolio-grid">
+        {music.map(item => (
+          <PortfolioCard key={item.title} {...item} action="Listen on Bandcamp" />
+        ))}
+      </div>
+      <VideoPreview youtubeId="qUQ3CPBHPZQ" start={2990} title="No Exits live at Utopian Voids · 2025" />
+    </>
   )
 }

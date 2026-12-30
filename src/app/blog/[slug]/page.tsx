@@ -1,5 +1,6 @@
 import { getBlogPost, blogPosts } from '@/data/blogPosts'
 import { Calendar, ArrowLeft, User, Clock } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 import BlogPostContent from '@/components/BlogPostContent'
 
@@ -17,17 +18,22 @@ export function generateStaticParams() {
 
 export const dynamicParams = false
 
-export default function BlogPost({ params }: { params: { slug: string } }) {
-  const post = getBlogPost(params.slug)
+export const metadata = {
+  robots: { index: blogPosts.length > 0 },
+}
+
+export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const post = getBlogPost(slug)
 
   if (!post) {
     return (
-      <div className="text-black min-h-screen flex items-center justify-center" style={{ backgroundColor: '#FAF8F3' }}>
+      <div className="text-black min-h-screen flex items-center justify-center" style={{ backgroundColor: '#F7F6F2' }}>
         <div className="text-center">
           <h1 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1rem' }}>404</h1>
-          <p style={{ fontSize: '1.25rem', color: '#6b7280', marginBottom: '2rem' }}>Blog post not found</p>
+          <p style={{ fontSize: '1.25rem', color: '#5C5C5C', marginBottom: '2rem' }}>Blog post not found</p>
           <Link href="/blog" style={{ 
-            color: '#2563eb', 
+            color: '#161616',
             textDecoration: 'none',
             display: 'inline-flex',
             alignItems: 'center',
@@ -42,14 +48,14 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
   }
 
   return (
-    <div className="text-black min-h-screen" style={{ backgroundColor: '#FAF8F3' }}>
+    <div className="text-black min-h-screen" style={{ backgroundColor: '#F7F6F2' }}>
       {/* Blog Post Header */}
       <article className="mx-auto px-6 pt-32 pb-16" style={{ maxWidth: '800px' }}>
         {/* Back Button */}
         <Link 
           href="/blog" 
           style={{ 
-            color: '#6b7280',
+            color: '#5C5C5C',
             textDecoration: 'none',
             display: 'inline-flex',
             alignItems: 'center',
@@ -71,7 +77,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
           flexWrap: 'wrap',
           gap: '1rem', 
           fontSize: '0.875rem', 
-          color: '#6b7280',
+          color: '#5C5C5C',
           marginBottom: '1.5rem'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -101,7 +107,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
           fontSize: 'clamp(2rem, 5vw, 3rem)',
           fontWeight: 800,
           marginBottom: '1rem',
-          color: '#111827',
+          color: '#161616',
           lineHeight: 1.2
         }}>
           {post.title}
@@ -110,7 +116,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
         {/* Description */}
         <p style={{
           fontSize: '1.25rem',
-          color: '#6b7280',
+          color: '#5C5C5C',
           marginBottom: '2rem',
           lineHeight: 1.6
         }}>
@@ -128,8 +134,8 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
             <span 
               key={tag}
               style={{
-                backgroundColor: '#f3f4f6',
-                color: '#374151',
+                backgroundColor: 'var(--accent-soft)',
+                color: 'var(--accent-dark)',
                 padding: '0.25rem 0.75rem',
                 borderRadius: '9999px',
                 fontSize: '0.75rem',
@@ -144,6 +150,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
         {/* Featured Image */}
         {post.image && (
           <div style={{
+            position: 'relative',
             width: '100%',
             aspectRatio: '16 / 9',
             borderRadius: '0.75rem',
@@ -151,10 +158,11 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
             marginBottom: '3rem',
             boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)'
           }}>
-            <img
+            <Image
               src={post.image}
               alt={post.title}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              fill
+              style={{ objectFit: 'cover' }}
             />
           </div>
         )}

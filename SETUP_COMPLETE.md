@@ -43,7 +43,7 @@ Visit: http://localhost:3000
 Edit these files:
 - `src/app/page.tsx` - Main content (hero, skills, experience, contact)
 - `src/components/ProjectsGrid.tsx` - Add your projects
-- `src/components/Footer.tsx` - Update social links
+- `src/components/ContactLinks.tsx` - Update social links
 
 ### 3. Build & Deploy
 ```bash
@@ -79,7 +79,7 @@ Read these in order!
    - Showcase pro audio and gaming projects
    - Include relevant technologies
 
-3. 📱 **Update Social Links** in `src/components/Footer.tsx`
+3. 📱 **Update Social Links** in `src/components/ContactLinks.tsx`
    - Add your GitHub profile
    - Add your LinkedIn
    - Update email address
@@ -125,8 +125,9 @@ audio-portfolio/
 │   │   └── globals.css       ← Global styles
 │   └── components/
 │       ├── Navigation.tsx    ← Top nav
-│       ├── Footer.tsx        ← EDIT: Social links
-│       ├── ProjectCard.tsx   ← Project card UI
+│       ├── Footer.tsx        ← Contact footer
+│       ├── ContactLinks.tsx  ← EDIT: Social links
+│       ├── PortfolioCard.tsx ← Shared portfolio card UI
 │       └── ProjectsGrid.tsx  ← EDIT: Your projects
 ├── .github/workflows/
 │   └── deploy.yml            ← Auto-deploy config

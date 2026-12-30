@@ -40,16 +40,20 @@ Change:
 - Call-to-action buttons
 
 ### 2. Update Your Projects
-**File:** `src/components/ProjectsGrid.tsx` (lines 4-29)
+**File:** `src/components/ProjectsGrid.tsx`
 
-Replace the example projects with your actual work:
+Keep the four highlighted projects in `featuredProjects` in display order. The `projects` array includes those entries automatically, so add other projects only to `projects`. **Explore all projects** opens the full archive, with filters for `Games`, `Creative Tools`, `Embedded & Interactive`, and `Independent`.
 ```typescript
 const projects = [
+  ...featuredProjects,
   {
     title: 'Your Real Project',
+    year: '2026',
     description: 'What it does and why it matters',
     tags: ['C++', 'DSP', 'Unreal'],
-    category: 'pro-audio', // or 'gaming'
+    category: 'Creative Tools',
+    image: '/your-project.webp',
+    link: 'https://example.com/',
   },
   // Add more...
 ]
@@ -64,17 +68,26 @@ Change:
 - Your achievements and responsibilities
 
 ### 4. Update Social Links
-**File:** `src/components/Footer.tsx` (lines 24-28)
+**File:** `src/components/ContactLinks.tsx` (shared by the hero and footer)
 
 Change:
 - GitHub URL
 - LinkedIn URL
 - Email address
 
-### 5. Customize Contact Info
-**File:** `src/app/page.tsx` (line 195)
+### 5. Update Homepage Assets
+Use `public/` for optimized card images. Set `imageFit: 'contain'` for artwork that should not be cropped to a square. Keep descriptions to two lines at the narrowest card width.
 
-Change the email in the contact section
+The homepage uses `public/social-preview.jpg` for link previews and `src/app/favicon.ico` for the browser icon. Ear Tuner and its engineering page share `public/ear-tuner/social-preview.jpg`. Both previews are 1200 × 630. If the site moves, update the URLs in `src/app/page.tsx` and `src/app/ear-tuner/Project.tsx`.
+
+The City, Ride, and Orbit banners each use three files in `public/`: `<name>-banner.mp4` (1296 × 432), `<name>-banner-small.mp4` (960 × 320 for City, 1200 × 400 for Ride and Orbit), and `<name>-banner.webp` for initial loading and reduced motion. Keep each pair of videos in sync as silent 30 fps H.264 loops with fast start and a 3:1 frame. Compare file size and line detail before recompressing an existing loop.
+
+### 6. Update Selected Press & Recognition
+In `src/app/page.tsx`, keep `pressItems` and `earlierPressItems` in reverse chronological order. Move older entries into `earlierPressItems` to put them behind **Show earlier coverage**. Put undated sources last and omit `year`.
+
+For a card with a verified award, nomination, or favorable review, add one short `label` and source `href` to `src/data/recognition.ts` and reference it from the card’s `recognition` field. Reuse the same `href` for matching press entries. Omit recognition when there is no strong source.
+
+Add a `youtubeId` to a press item to show a video beside its article. Featured projects and music use `VideoPreview` with a `youtubeId`, a title and an optional `start` time in seconds. Players load only when a visitor opens a preview.
 
 ## 🌐 Deploy to GitHub Pages
 
@@ -111,7 +124,8 @@ src/
 └── components/
     ├── Navigation.tsx    ← Top nav bar
     ├── Footer.tsx        ← Footer with links
-    ├── ProjectCard.tsx   ← Individual project card
+    ├── ContactLinks.tsx  ← Shared contact details
+    ├── PortfolioCard.tsx ← Project, activity and music cards
     └── ProjectsGrid.tsx  ← All projects (edit your projects here)
 ```
 

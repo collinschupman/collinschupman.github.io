@@ -1,274 +1,377 @@
-'use client'
-
-import { useState } from 'react'
-import ProjectsGrid from '@/components/ProjectsGrid'
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import { ChevronDown } from 'lucide-react'
+import { recognition } from '@/data/recognition'
+import CityBanner from '@/components/CityBanner'
+import ContactLinks, { email, github, linkedIn } from '@/components/ContactLinks'
+import { FeaturedProjects, ProjectArchive } from '@/components/ProjectsGrid'
 import ActivitiesGrid from '@/components/ActivitiesGrid'
 import MusicGrid from '@/components/MusicGrid'
+import VideoPreview from '@/components/VideoPreview'
 
-const profileImages = ['/profile.jpg', '/profile2.jpeg', '/profile4.jpg', '/profile5.jpeg', '/profile6.jpeg']
+const site = 'https://collinschupman.github.io/'
+const preview = {
+  url: `${site}social-preview.jpg`,
+  width: 1200,
+  height: 630,
+  alt: 'Collin Schupman - Multidisciplinary Engineer',
+}
+
+export const metadata: Metadata = {
+  alternates: { canonical: site },
+  openGraph: { type: 'website', url: site, siteName: 'Collin Schupman', images: [preview] },
+  twitter: { card: 'summary_large_image', images: [preview] },
+}
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Collin Schupman',
+  url: site,
+  image: `${site}profile-portrait.webp`,
+  jobTitle: 'Software Engineer',
+  worksFor: { '@type': 'Organization', name: 'Riot Games' },
+  sameAs: [linkedIn, github],
+}
+
+type PressItem = {
+  title: string
+  year?: string
+  source: string
+  href: string
+  youtubeId?: string
+}
+
+const pressItems: PressItem[] = [
+  {
+    title: 'Modern Warfare 4 on Switch 2: Sound and immersion',
+    year: '2026',
+    source: 'Nintendojo · Game review',
+    href: 'https://www.nintendojo.com/reviews/review-call-of-duty-modern-warfare-4-switch-2',
+  },
+  {
+    title: 'Inside the Modern Warfare 4 port for Nintendo Switch 2',
+    year: '2026',
+    source: 'Digital Foundry · Technical analysis',
+    youtubeId: 'RhFZa5rnOII',
+    href: 'https://www.digitalfoundry.net/reviews/call-of-duty-modern-warfare-4-works-on-switch-2-despite-a-30fps-campaign-but-poor-input-lag-needs-addressing',
+  },
+  {
+    title: 'Call of Duty: Modern Warfare 4 on Nintendo Switch 2',
+    year: '2026',
+    source: 'Nintendo Life · Game review',
+    href: recognition.modernWarfare4.href,
+  },
+  {
+    title: 'July’s Movers and Shakers: Joining Riot Games',
+    year: '2026',
+    source: 'PocketGamer.biz · Industry news',
+    href: 'https://www.pocketgamer.biz/july-2026s-movers-and-shakers/',
+  },
+  {
+    title: 'Modern Warfare 4: Sound design and proximity chat',
+    year: '2026',
+    source: 'YouTube · Gameplay video',
+    href: 'https://www.youtube.com/watch?v=KOjUDyuSC70',
+    youtubeId: 'KOjUDyuSC70',
+  },
+  {
+    title: '2026 Game Audio Network Guild Award nominees',
+    year: '2025',
+    source: 'Variety · Awards coverage',
+    href: recognition.blackOps6.href,
+  },
+  {
+    title: 'Call of Duty: Black Ops 7',
+    year: '2025',
+    source: 'GameSpew · Game review',
+    href: recognition.blackOps7.href,
+  },
+  {
+    title: 'No Exits on formative concerts and software development',
+    year: '2025',
+    source: 'Utopian Voids · Band interview',
+    href: 'https://www.youtube.com/watch?v=MsZJh6zskmk',
+    youtubeId: 'MsZJh6zskmk',
+  },
+  {
+    title: 'The dynamic soundscape of Call of Duty: Black Ops 6',
+    year: '2024',
+    source: 'Call of Duty · Technical feature',
+    href: 'https://www.callofduty.com/blog/2024/10/call-of-duty-black-ops-6-dynamic-soundscape-audio-intel',
+  },
+  {
+    title: 'No Exits: Modernized',
+    year: '2021',
+    source: 'Destroy//Exist · Single review',
+    href: recognition.modernized.href,
+  },
+]
+
+const earlierPressItems: PressItem[] = [
+  {
+    title: 'Output Thermal: Creative distortion effects',
+    year: '2020',
+    source: 'MusicRadar · Plugin review',
+    href: recognition.thermal.href,
+  },
+  {
+    title: 'Lightweave: Silver Prize in Responsive Design',
+    year: '2020',
+    source: 'Design Educates Awards · Team recognition',
+    href: recognition.lightweave.href,
+  },
+  {
+    title: 'No Exits: Noticed',
+    year: '2020',
+    source: 'WhiteLight//WhiteHeat · Weekly post-punk picks',
+    href: recognition.noExitsEP.href,
+  },
+  {
+    title: 'Meet No Exits in Chinatown',
+    year: '2019',
+    source: 'VoyageLA · Band interview',
+    href: 'https://voyagela.com/interview/meet-no-exits-chinatown/',
+  },
+  {
+    title: 'No Exits: Shapes',
+    year: '2019',
+    source: 'Records I Like · Post-punk roundup',
+    href: recognition.shapes.href,
+  },
+  {
+    title: 'Output Portal: Granular effects and sound design',
+    year: '2019',
+    source: 'MusicRadar · Plugin review',
+    href: recognition.portal.href,
+  },
+  {
+    title: 'Lightweave and the art of lighting Washington’s underpasses',
+    year: '2019',
+    source: 'The Washington Post · Public art feature',
+    href: 'https://www.washingtonpost.com/realestate/art-installations-bring-light-and-beauty-where-we-need-it-most/2019/05/02/a8ae0a0c-6c31-11e9-8f44-e8d8bb1df986_story.html',
+  },
+  {
+    title: 'Output Arcade: A new approach to loop manipulation',
+    year: '2018',
+    source: 'Sound On Sound · Instrument review',
+    href: recognition.arcade.href,
+  },
+  {
+    title: 'Meet the Teenage Girls Changing Creative Engineering',
+    year: '2016',
+    source: 'Gray Area · Education feature',
+    href: 'https://grayareaorg.medium.com/meet-the-teenage-girls-changing-creative-engineering-5e81e68ab2ed',
+  },
+  {
+    title: 'Output Movement: Rhythmic modulation and effects',
+    year: '2016',
+    source: 'MusicRadar · Plugin review',
+    href: recognition.movement.href,
+  },
+  {
+    title: 'Light art in San Francisco and the Bay Bridge lights',
+    year: '2016',
+    source: 'Engadget · Public art feature',
+    href: 'https://www.engadget.com/2016-07-25-san-francisco-light-art-bay-bridge-lights.html',
+  },
+  {
+    title: 'Data Lantern: Market Street Prototyping Festival finalist',
+    year: '2015',
+    source: 'Next City · Public art feature',
+    href: recognition.dataLantern.href,
+  },
+  {
+    title: 'Murmur Wall: Americans for the Arts’ Top 50 Public Artworks',
+    source: 'FUTUREFORMS · Project recognition',
+    href: recognition.murmurWall.href,
+  },
+]
+
+function renderPressItem(item: PressItem) {
+  return (
+    <li key={item.href}>
+      <div>
+        <span>
+          {item.source}{item.year && <> · <time dateTime={item.year}>{item.year}</time></>}
+        </span>
+        <a href={item.href} target="_blank" rel="noopener noreferrer">{item.title}</a>
+      </div>
+      {item.youtubeId && <VideoPreview youtubeId={item.youtubeId} title={item.title} />}
+    </li>
+  )
+}
 
 export default function Home() {
-  const [currentProfileIndex, setCurrentProfileIndex] = useState(0)
-
-  const handleProfileClick = () => {
-    setCurrentProfileIndex((prev) => (prev + 1) % profileImages.length)
-  }
-
   return (
-    <div className="text-black min-h-screen" style={{ backgroundColor: '#FAF8F3' }}>
+    <div className="portfolio-home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       {/* Hero Section */}
-      <section className="mx-auto px-6 pb-32" style={{ maxWidth: '1280px', paddingTop: 'clamp(2rem, 10vw, 8rem)' }}>
+      <section className="hero-section mx-auto px-6" style={{ maxWidth: '1280px' }}>
         <div className="hero-grid">
           <div className="profile-container">
             <div 
               className="relative overflow-hidden flex-shrink-0 profile-image" 
-              style={{ borderRadius: '50%', boxShadow: '0 20px 40px rgba(0, 0, 0, 0.2)' }}
+              style={{ borderRadius: '12px', boxShadow: '0 18px 45px rgba(22, 22, 22, 0.16)' }}
             >
-              <img
-                src={profileImages[currentProfileIndex]}
+              <Image
+                src="/profile-portrait.webp"
                 alt="Collin Schupman"
+                width={900}
+                height={900}
+                preload
                 className="w-full h-full object-cover"
-                style={{ 
-                  transition: 'opacity 0.3s ease-in-out',
-                  objectPosition: 'center center'
-                }}
               />
             </div>
-            
-            {/* Navigation Arrows */}
-            <button
-              onClick={() => setCurrentProfileIndex((prev) => (prev - 1 + profileImages.length) % profileImages.length)}
-              style={{
-                position: 'absolute',
-                left: '10px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                width: '40px',
-                height: '40px',
-                borderRadius: '50%',
-                backgroundColor: 'rgba(255, 255, 255, 0.9)',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '20px',
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)',
-                transition: 'all 0.2s',
-              }}
-              onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 1)'}
-              onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.9)'}
-            >
-              ‹
-            </button>
-            <button
-              onClick={() => setCurrentProfileIndex((prev) => (prev + 1) % profileImages.length)}
-              style={{
-                position: 'absolute',
-                right: '10px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                width: '40px',
-                height: '40px',
-                borderRadius: '50%',
-                backgroundColor: 'rgba(255, 255, 255, 0.9)',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '20px',
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)',
-                transition: 'all 0.2s',
-              }}
-              onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 1)'}
-              onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.9)'}
-            >
-              ›
-            </button>
-
-            {/* Dots Indicator */}
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '20px' }}>
-              {profileImages.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentProfileIndex(index)}
-                  style={{
-                    width: '10px',
-                    height: '10px',
-                    borderRadius: '50%',
-                    border: 'none',
-                    backgroundColor: currentProfileIndex === index ? '#2563eb' : '#d1d5db',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s',
-                    padding: 0,
-                  }}
-                  aria-label={`Go to photo ${index + 1}`}
-                />
-              ))}
+          </div>
+          <div className="hero-copy">
+            <p className="hero-eyebrow">Collin Schupman</p>
+            <h1>Multidisciplinary Engineer</h1>
+            <p className="hero-lede">
+              I build games, creative tools, and interactive experiences. I’m happiest when I have the freedom to explore ideas, take ownership of interesting problems, and collaborate with others to make things people genuinely love.
+            </p>
+            <div className="hero-actions">
+              <a href="#projects" className="hero-primary-link">Explore work</a>
+              <a href={email} className="hero-secondary-link">Get in touch</a>
             </div>
+            <div className="hero-connect">
+              <span>Connect</span>
+              <ContactLinks />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CityBanner />
+
+      <section id="about" className="about-section">
+        <div className="about-grid">
+          <h2 className="page-heading">About me</h2>
+          <div className="about-copy">
+            <p className="about-lead">
+              I’m a software engineer at <a href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer">Riot Games</a>, where I work across disciplines on an unannounced game.
+            </p>
+            <p>
+              I’ve always been drawn to the intersection of creativity and technology, both as an engineer and as an artist. That interest has taken me from game engines and music production software to embedded hardware and interactive public art. I’ve built open-source tools like Ear Tuner on my own, worked on small startup teams, and shipped AAA games with large teams.
+            </p>
+            <p>
+              At Gas Powered Games, I started out as an audio engineer. From there, I developed iOS applications at <a href="https://www.yeti.co/" target="_blank" rel="noopener noreferrer">Yeti</a>, programmed interactive installations at <a href="https://futurecitieslab.com/" target="_blank" rel="noopener noreferrer">Future Cities Lab</a>, and built music production software at <a href="https://output.com/" target="_blank" rel="noopener noreferrer">Output</a>. At <a href="https://www.highmoon.com/" target="_blank" rel="noopener noreferrer">High Moon Studios</a>, I returned to games, developing real-time audio technology for Call of Duty.
+            </p>
+            <p>
+              I earned a bachelor’s degree in <a href="https://dxarts.washington.edu/" target="_blank" rel="noopener noreferrer">Digital Arts and Experimental Media</a> from the University of Washington, with a focus on digital sound synthesis and mechatronics.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" className="portfolio-section bg-white">
+        <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
+          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Featured work</h2>
+          <FeaturedProjects />
+        </div>
+      </section>
+
+      <section id="expertise" className="expertise-section">
+        <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Technical expertise</h2>
+        <dl className="expertise-list">
+          <div>
+            <dt>Real-time systems</dt>
+            <dd>Low-latency processing and SIMD optimization.</dd>
           </div>
           <div>
-            <div style={{ marginBottom: '3rem' }}>
-              <h2 className="text-2xl font-bold mb-4">Connect</h2>
-              <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                <a href="mailto:collinschupman@gmail.com" className="hover:opacity-70 transition text-blue-600 hover:text-blue-800" title="Email" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                  </svg>
-                  Email
-                </a>
-                <a href="https://www.linkedin.com/in/cschupman/" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition text-blue-600 hover:text-blue-800" title="LinkedIn" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                  </svg>
-                  LinkedIn
-                </a>
-              </div>
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold mb-4">About me</h2>
-              <div className="text-base text-gray-700 leading-relaxed" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                <p>
-                  Hi, I'm a creative technologist and musician with a deep interest in video games and technology that empowers creativity.
-                </p>
-                <p>
-                  I live in Los Angeles and currently work at <a href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Riot Games</a> on an Unpublished R&amp;D title.
-                </p>
-                <p>
-                  Before working in games, I engineered audio technology for the Call of Duty franchise at <a href="https://www.highmoon.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">High Moon Studios</a> for a couple of years. I also engineered audio plugins and desktop audio software at <a href="https://output.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Output, Inc.</a> Prior to that, I built interactive exhibition systems for <a href="https://futurecitieslab.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Future Cities Labs</a>, developed iOS applications at <a href="https://www.yeti.co/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Yeti LLC</a>, and tutored mathematics. I began my career as an audio engineer at Gas Powered Games (now defunct).
-                </p>
-                <p>
-                  I earned my bachelor's degree from the University of Washington's <a href="https://dxarts.washington.edu/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline transition-colors">Digital Arts and Experimental Media (DXARTS)</a> program, with a focus on audio programming, music, mechatronics, and general computer science.
-                </p>
-                <p>
-                  I wear many hats across engineering, design, QA, product and business to ship products of great value to customers.
-                </p>
-              </div>
-            </div>
+            <dt>Game development</dt>
+            <dd>Console and PC development, engine-level technology, pipelines, developer tools, content creation, and scripting.</dd>
           </div>
-        </div>
+          <div>
+            <dt>Audio programming &amp; DSP</dt>
+            <dd>Digital signal processing, synthesis, audio effects, and plugin development.</dd>
+          </div>
+          <div>
+            <dt>Embedded systems &amp; hardware</dt>
+            <dd>Microcontroller programming, mechatronics, and interactive installations.</dd>
+          </div>
+        </dl>
+        <h3>Languages &amp; technologies</h3>
+        <dl className="expertise-tools">
+          <div>
+            <dt>Languages</dt>
+            <dd>C++ · C · C# · Python · AngelScript · Lua · JavaScript · TypeScript · SQL</dd>
+          </div>
+          <div>
+            <dt>Engines &amp; middleware</dt>
+            <dd>Unreal Engine · Wwise · Custom game and audio engines</dd>
+          </div>
+          <div>
+            <dt>Systems &amp; performance</dt>
+            <dd>Multithreading · SIMD (NEON, AVX2) · Memory management · Profiling · Real-time processing</dd>
+          </div>
+          <div>
+            <dt>Audio</dt>
+            <dd>JUCE · VST3 · AAX · Audio Units · Audio codecs</dd>
+          </div>
+          <div>
+            <dt>Tools &amp; infrastructure</dt>
+            <dd>Developer tools · Asset pipelines · Build systems · CI/CD · Web services · Databases</dd>
+          </div>
+          <div>
+            <dt>Platforms</dt>
+            <dd>Nintendo Switch 2 · Xbox Series X|S · PlayStation 5 · Steam Deck · Steam Frame · Steam Machine · Windows · macOS · Linux · iOS</dd>
+          </div>
+          <div>
+            <dt>Hardware</dt>
+            <dd>Microcontrollers · Arduino · Teensy · Raspberry Pi · Embedded C/C++</dd>
+          </div>
+        </dl>
       </section>
 
-      {/* Section Divider */}
-      <div className="mx-auto section-divider" style={{ maxWidth: '1280px' }}>
-        <div style={{ height: '1px', background: 'linear-gradient(to right, transparent, #e5e7eb 20%, #e5e7eb 80%, transparent)' }}></div>
-      </div>
+      <CityBanner name="ride-banner" />
 
-      {/* Projects Section */}
-      <section id="projects" className="py-32 bg-white" style={{ marginTop: '120px' }}>
+      <section id="archive" className="portfolio-section bg-white">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
-          <h2 className="text-3xl font-bold text-center tracking-tight" style={{ marginBottom: '4rem' }}>Projects:</h2>
-          <ProjectsGrid />
+          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Project archive</h2>
+          <ProjectArchive />
         </div>
       </section>
 
       {/* Section Divider */}
       <div className="mx-auto section-divider" style={{ maxWidth: '1280px' }}>
-        <div style={{ height: '1px', background: 'linear-gradient(to right, transparent, #e5e7eb 20%, #e5e7eb 80%, transparent)' }}></div>
+        <div className="section-divider-line"></div>
       </div>
 
       {/* Activities Section */}
-      <section id="activities" className="py-32" style={{ marginTop: '120px' }}>
+      <section id="activities" className="portfolio-section">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
-          <h2 className="text-3xl font-bold text-center tracking-tight" style={{ marginBottom: '4rem' }}>Education/Outreach:</h2>
+          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Speaking, writing &amp; mentorship</h2>
           <ActivitiesGrid />
         </div>
       </section>
 
-      {/* Section Divider */}
-      <div className="mx-auto section-divider" style={{ maxWidth: '1280px' }}>
-        <div style={{ height: '1px', background: 'linear-gradient(to right, transparent, #e5e7eb 20%, #e5e7eb 80%, transparent)' }}></div>
-      </div>
+      <CityBanner name="orbit-banner" />
 
       {/* Music Section */}
-      <section id="music" className="py-32 bg-white" style={{ marginTop: '120px' }}>
+      <section id="music" className="portfolio-section bg-white">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
-          <h2 className="text-3xl font-bold text-center tracking-tight" style={{ marginBottom: '4rem' }}>Music:</h2>
+          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Music</h2>
+          <p className="music-intro">
+            In No Exits, I play drums and synthesizers and help produce our recordings.
+          </p>
           <MusicGrid />
         </div>
       </section>
 
-
-
       {/* Press Section */}
-      <section id="press" className="py-32" style={{ marginTop: '120px' }}>
+      <section id="press" className="portfolio-section">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
-          <h2 className="text-3xl font-bold text-center tracking-tight" style={{ marginBottom: '4rem' }}>Press:</h2>
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
-                <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', marginBottom: '1rem' }}>
-                  <iframe
-                    src="https://www.youtube.com/embed/KOjUDyuSC70"
-                    title="More Modern Warfare 4 Gameplay - Sound Design & Proximity Chat"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
-                  />
-                </div>
-                <a
-                  href="https://www.youtube.com/watch?v=KOjUDyuSC70"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-800 hover:underline transition text-lg"
-                >
-                  More Modern Warfare 4 Gameplay - Sound Design &amp; Proximity Chat
-                </a>
-              </li>
-              <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
-                <a 
-                  href="https://www.callofduty.com/blog/2024/10/call-of-duty-black-ops-6-dynamic-soundscape-audio-intel" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-800 hover:underline transition text-lg"
-                >
-                  Call of Duty: Black Ops 6 - Dynamic Soundscape Audio Intel
-                </a>
-              </li>
-              <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
-                <a 
-                  href="https://variety.com/2025/gaming/news/game-audio-network-guild-2026-nominees-1236609132/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-800 hover:underline transition text-lg"
-                >
-                  Game Audio Network Guild 2026 Nominees - Variety
-                </a>
-              </li>
-              <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
-                <a 
-                  href="https://embody.co/pages/cod?currency=USD" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-800 hover:underline transition text-lg"
-                >
-                  Embody x Call of Duty Partnership
-                </a>
-              </li>
-              <li style={{ paddingBottom: '1.5rem', borderBottom: '1px solid #e5e7eb' }}>
-                <a
-                  href="https://www.destroyexist.com/2021/06/no-exits-modernized.html" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-800 hover:underline transition text-lg"
-                >
-                  No Exits - Modernized - Destroy//Exist
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="https://www.engadget.com/2016-07-25-san-francisco-light-art-bay-bridge-lights.html" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-800 hover:underline transition text-lg"
-                >
-                  San Francisco Light Art - Bay Bridge Lights - Engadget
-                </a>
-              </li>
-            </ul>
-          </div>
+          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Selected press &amp; recognition</h2>
+          <ul className="press-group">{pressItems.map(renderPressItem)}</ul>
+          <details>
+            <summary className="archive-toggle">
+              <span>Show earlier coverage</span>
+              <span>Hide earlier coverage</span>
+              <ChevronDown size={18} aria-hidden />
+            </summary>
+            <ul className="press-group">{earlierPressItems.map(renderPressItem)}</ul>
+          </details>
         </div>
       </section>
 

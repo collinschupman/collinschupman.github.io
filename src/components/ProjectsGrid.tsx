@@ -1,124 +1,224 @@
 'use client'
 
-import ProjectCard from './ProjectCard'
+import { useState } from 'react'
+import { ChevronDown } from 'lucide-react'
+import { recognition } from '@/data/recognition'
+import PortfolioCard, { type PortfolioCardProps } from './PortfolioCard'
+import VideoPreview, { type VideoPreviewProps } from './VideoPreview'
 
-const projects = [
+const filters = ['All', 'Games', 'Creative Tools', 'Embedded & Interactive', 'Independent'] as const
+type Filter = typeof filters[number]
+type Project = PortfolioCardProps & {
+  category: Exclude<Filter, 'All'>
+  video?: VideoPreviewProps
+}
+
+const featuredProjects: Project[] = [
+  {
+    title: 'Ear Tuner',
+    year: '2026',
+    description: 'Built an open-source tool to personalize system-wide audio for each ear.',
+    tags: ['Independent', 'Cross-platform', 'Accessibility', 'C++', 'DSP'],
+    category: 'Independent',
+    image: '/ear-tuner/cover.svg',
+    link: '/ear-tuner',
+  },
   {
     title: 'Call of Duty: Modern Warfare 4',
-    description: 'Audio programming for the Call of Duty: Modern Warfare 4 project.',
-    tags: ['C++', 'Audio Programming', 'Game Development'],
-    category: 'gaming' as const,
-    image: '/modernWarfare4.png',
-    link: 'https://www.callofduty.com/',
+    year: '2026',
+    description: 'Helped port audio to Switch 2, integrating APIs, codecs, and pipelines.',
+    tags: ['C++', 'C#', 'Game audio'],
+    category: 'Games',
+    image: '/modernWarfare4.webp',
+    link: 'https://www.callofduty.com/modernwarfare4/nintendo',
+    recognition: recognition.modernWarfare4,
   },
   {
-    title: 'Call of Duty®: Black Ops 7',
-    description: 'Latest entry in the iconic Call of Duty franchise.',
-    tags: ['C++', 'Audio Programming', 'Game Development', '2025'],
-    category: 'gaming' as const,
-    image: '/bo7Square.png',
-    link: 'https://www.callofduty.com/',
+    title: 'Output Arcade',
+    year: '2018',
+    description: 'Contributed across the stack to a live-service sampler with monthly updates.',
+    tags: ['C++', 'Audio Engine', 'Web UI', 'Database', 'Web Services'],
+    category: 'Creative Tools',
+    image: '/arcadeSquare.webp',
+    link: 'https://output.com/products/arcade',
+    recognition: recognition.arcade,
+    video: { youtubeId: 'StxRq2tKLoY', title: 'Arcade by Output · Product demo' },
   },
   {
-    title: 'Call of Duty®: Black Ops 6',
-    description: 'One of 2024\'s best-selling AAA titles.',
-    tags: ['C++', 'Audio Programming', 'Game Development', '2024'],
-    category: 'gaming' as const,
-    image: '/bo6Square.jpg',
-    link: 'https://www.callofduty.com/',
+    title: 'Lightweave',
+    year: '2019',
+    description: 'Programmed microcontrollers to turn street sounds into waves of light.',
+    tags: ['Embedded C/C++', 'Arduino'],
+    category: 'Embedded & Interactive',
+    image: '/lightweave.webp',
+    link: 'https://www.futureforms.us/lightweave',
+    recognition: recognition.lightweave,
+    video: {
+      youtubeId: 'UTdQ0ZBZPkw',
+      title: 'Lightweave · Award video',
+      alternate: { href: 'https://vimeo.com/334038108', label: 'Studio film' },
+    },
+  },
+]
+
+const projects: Project[] = [
+  ...featuredProjects,
+  {
+    title: 'Call of Duty: Black Ops 7',
+    year: '2025',
+    description: 'Ported the audio engine into existing tools for game-accurate playback.',
+    tags: ['C++', 'C#'],
+    category: 'Games',
+    image: '/bo7Square.webp',
+    link: 'https://www.callofduty.com/store/games/blackops7',
+    recognition: recognition.blackOps7,
+  },
+  {
+    title: 'Call of Duty: Black Ops 6',
+    year: '2024',
+    description: 'Co-developed real-time monitoring for the game’s audio systems.',
+    tags: ['C++', 'C#'],
+    category: 'Games',
+    image: '/bo6Square.webp',
+    link: 'https://www.callofduty.com/store/games/blackops6',
+    recognition: recognition.blackOps6,
   },
   {
     title: 'Output Creator',
-    description: 'Output Creator is a music creation desktop app where new ideas start with incredible sounds.',
-    tags: ['C++', 'Audio Programming', 'Pro Audio', 'Desktop Audio Software'],
-    category: 'pro-audio' as const,
-    image: '/creator.png',
+    year: '2025',
+    description: 'Helped build Output’s desktop app for finding and remixing samples.',
+    tags: ['C++', 'Web UI', 'Desktop software'],
+    category: 'Creative Tools',
+    image: '/creator.webp',
+    imageFit: 'contain',
     link: 'https://output.com/products/creator',
   },
   {
     title: 'Thermal',
-    description: 'Thermal makes it easy to experiment and dial in new distortion sounds.',
-    tags: ['C++', 'Audio Programming', 'Pro Audio', 'Audio Plugins'],
-    category: 'pro-audio' as const,
+    year: '2020',
+    description: 'Developed native audio and web UI features for a distortion plugin.',
+    tags: ['C++', 'Web UI', 'DSP', 'Distortion'],
+    category: 'Creative Tools',
     image: '/thermalSquare.jpg',
     link: 'https://output.com/products/thermal',
+    recognition: recognition.thermal,
   },
   {
     title: 'Portal',
-    description: 'With Portal, granular synthesis takes your sounds to another dimension.',
-    tags: ['C++', 'Audio Programming', 'Pro Audio', 'Audio Plugins'],
-    category: 'pro-audio' as const,
+    year: '2019',
+    description: 'Worked across the audio engine and interface of a granular effects plugin.',
+    tags: ['C++', 'Web UI', 'DSP', 'Granular Synthesis'],
+    category: 'Creative Tools',
     image: '/portalSquare.jpg',
     link: 'https://output.com/products/portal',
-  },
-  {
-    title: 'Output Arcade',
-    description: 'Output Arcade is the hitmaker’s go-to plugin for inspiration. Produce with unlimited pro samples and instruments that you can play, shape, and tweak.',
-    tags: ['C++', 'Audio Programming', 'Pro Audio', 'Audio Plugins'],
-    category: 'gaming' as const,
-    image: '/arcadeSquare.jpg',
+    recognition: recognition.portal,
   },
   {
     title: 'Movement',
-    description: 'Your sounds, insane rhythms. Add extreme effects to any input in real time, in the studio or on the stage.',
-    tags: ['C++', 'Audio Programming', 'Pro Audio', 'Audio Plugins'],
-    category: 'pro-audio' as const,
-    image: '/movementSquare.png',
+    year: '2016',
+    description: 'Built audio and UI features for real-time rhythmic modulation.',
+    tags: ['C++', 'Web UI', 'DSP', 'Modulation'],
+    category: 'Creative Tools',
+    image: '/movementSquare.webp',
     link: 'https://output.com/products/movement',
-  },
-  {
-    title: 'Lightweave',
-    description: 'Interactive light installation project.',
-    tags: ['Interactive Art', 'Technology'],
-    category: 'gaming' as const,
-    image: '/lightweave.png',
-    link: 'https://www.futureforms.us/lightweave',
+    recognition: recognition.movement,
   },
   {
     title: 'Murmur Wall',
-    description: 'Interactive audio-visual wall installation.',
-    tags: ['Interactive Art', 'Audio-Visual'],
-    category: 'gaming' as const,
-    image: '/murmurwall.png',
-    link: 'https://www.futureforms.us/murmur-wall',
+    year: '2014',
+    description: 'Wrote embedded code for an interactive wall of sound and light.',
+    tags: ['Embedded C/C++', 'Arduino'],
+    category: 'Embedded & Interactive',
+    image: '/murmurwall.webp',
+    link: recognition.murmurWall.href,
+    recognition: recognition.murmurWall,
   },
   {
     title: '4480 Pixels in Space',
-    description: 'Large-scale pixel art installation.',
-    tags: ['Interactive Art', 'Visual'],
-    category: 'gaming' as const,
-    image: '/4800.png',
+    year: '2016',
+    description: 'Helped program a light sculpture that visualizes live survey data.',
+    tags: ['Embedded C/C++', 'Arduino'],
+    category: 'Embedded & Interactive',
+    image: '/4800.webp',
     link: 'https://www.futureforms.us/4480-pixels-in-space',
   },
   {
     title: 'Bitstream',
-    description: 'Data flow visualization project.',
-    tags: ['Data Art', 'Interactive'],
-    category: 'gaming' as const,
-    image: '/bitstream.png',
+    year: '2015',
+    description: 'Embedded software that turns live Bitly traffic into patterns of light.',
+    tags: ['Embedded C/C++', 'Arduino'],
+    category: 'Embedded & Interactive',
+    image: '/bitstream.webp',
     link: 'https://www.futureforms.us/bitstream',
   },
   {
     title: 'Data Lantern',
-    description: 'Interactive data illumination installation.',
-    tags: ['Data Art', 'Interactive'],
-    category: 'gaming' as const,
-    image: '/datalantern.png',
+    year: '2015',
+    description: 'Programmed microcontrollers to signal transit arrivals with light.',
+    tags: ['Embedded C/C++', 'Arduino'],
+    category: 'Embedded & Interactive',
+    image: '/datalantern.webp',
     link: 'https://www.futureforms.us/data-lantern',
+    recognition: recognition.dataLantern,
   },
 ]
 
-export default function ProjectsGrid() {
+function renderProject(project: Project) {
   return (
-    <div style={{ 
-      display: 'grid', 
-      gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', 
-      gap: '2rem', 
-      justifyContent: 'center' 
-    }}>
-      {projects.map((project, index) => (
-        <ProjectCard key={index} {...project} />
+    <PortfolioCard
+      key={project.title}
+      {...project}
+      imageFit={project.imageFit ?? 'cover'}
+      action="View project"
+    />
+  )
+}
+
+export function FeaturedProjects() {
+  return (
+    <div className="featured-grid">
+      {featuredProjects.map(project => (
+        <div className="featured-item" key={project.title}>
+          {renderProject(project)}
+          {project.video && <VideoPreview {...project.video} iconOnly />}
+        </div>
       ))}
     </div>
+  )
+}
+
+export function ProjectArchive() {
+  const [selected, setSelected] = useState<Filter>('All')
+  const matches = selected === 'All' ? projects : projects.filter(project => project.category === selected)
+
+  return (
+    <details onToggle={event => {
+      if (!event.currentTarget.open) setSelected('All')
+    }}>
+      <summary className="archive-toggle">
+        <span>Explore all projects</span>
+        <span>Close archive</span>
+        <ChevronDown size={18} aria-hidden />
+      </summary>
+      <div className="project-filters" role="group" aria-label="Filter projects by category">
+        {filters.map(category => (
+          <button
+            key={category}
+            type="button"
+            aria-pressed={selected === category}
+            aria-controls="project-grid"
+            onClick={() => setSelected(category)}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+      <p role="status" className="sr-only">
+        {matches.length} {matches.length === 1 ? 'project' : 'projects'} shown
+      </p>
+      <div className="portfolio-grid" id="project-grid">
+        {matches.map(renderProject)}
+      </div>
+    </details>
   )
 }

@@ -1,4 +1,4 @@
-import { BlogPost } from '@/types/blog'
+import type { BlogPost, BlogPostMeta } from '@/types/blog'
 
 // Add your blog posts here
 export const blogPosts: BlogPost[] = [
@@ -22,6 +22,8 @@ export function getBlogPost(slug: string): BlogPost | undefined {
 }
 
 // Helper function to get all blog post metadata (without full content)
-export function getBlogPostsMeta() {
-  return blogPosts.map(({ content, ...meta }) => meta)
+export function getBlogPostsMeta(): BlogPostMeta[] {
+  return blogPosts.map(({ slug, title, description, date, tags, image, author, readTime }) => ({
+    slug, title, description, date, tags, image, author, readTime,
+  }))
 }

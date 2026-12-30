@@ -1,16 +1,18 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
 import Footer from '@/components/Footer'
+import Navigation from '@/components/Navigation'
+import { blogPosts } from '@/data/blogPosts'
 
-const inter = Inter({ subsets: ['latin'] })
+const title = 'Collin Schupman - Multidisciplinary Engineer'
+const description = 'Collin Schupman is a software engineer at Riot Games. His work spans games, real-time systems, audio software, and interactive installations.'
 
 export const metadata: Metadata = {
-  title: "Collin Schupman - Audio Programmer & Musician",
-  description: "Collin Schupman is an audio programmer and musician specializing in pro audio and gaming",
+  title,
+  description,
   openGraph: {
-    title: "Collin Schupman - Audio Programmer & Musician",
-    description: "Collin Schupman is an audio programmer and musician specializing in pro audio and gaming",
+    title,
+    description,
     type: 'website',
   },
 }
@@ -22,8 +24,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} flex flex-col min-h-screen`}>
-        <main className="flex-grow">
+      <body className="flex flex-col min-h-screen">
+        <a className="skip-link" href="#main">Skip to content</a>
+        <Navigation showBlog={blogPosts.length > 0} />
+        <main id="main" tabIndex={-1} className="flex-grow">
           {children}
         </main>
         <Footer />

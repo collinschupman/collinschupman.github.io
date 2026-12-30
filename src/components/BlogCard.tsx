@@ -1,6 +1,7 @@
 'use client'
 
 import { ArrowRight, Calendar } from 'lucide-react'
+import Image from 'next/image'
 import { BlogPostMeta } from '@/types/blog'
 
 interface BlogCardProps {
@@ -19,12 +20,12 @@ export default function BlogCard({ post }: BlogCardProps) {
           width: 100%;
           aspect-ratio: 16 / 9;
           border-radius: 8px 8px 0 0;
-          border: 1px solid #e5e7eb;
+          border: 1px solid var(--line);
           overflow: hidden;
           position: relative;
           box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
           transition: box-shadow 0.3s;
-          background-color: #f3f4f6;
+          background-color: #EEECE6;
         }
         .blog-image:hover {
           box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
@@ -42,18 +43,18 @@ export default function BlogCard({ post }: BlogCardProps) {
           transition: all 0.3s;
         }
         .blog-image:hover .blog-overlay {
-          background-color: rgba(0, 0, 0, 0.85);
+          background-color: rgba(22, 22, 22, 0.88);
           opacity: 1;
         }
         .overlay-title {
-          color: white;
+          color: #F7F6F2;
           font-size: 1.25rem;
           font-weight: 700;
           text-align: center;
           margin-bottom: 0.5rem;
         }
         .overlay-description {
-          color: white;
+          color: #F7F6F2;
           font-size: 0.875rem;
           text-align: center;
           margin-bottom: 1rem;
@@ -63,22 +64,23 @@ export default function BlogCard({ post }: BlogCardProps) {
           display: flex;
           align-items: center;
           gap: 0.5rem;
-          color: white;
+          color: #F7F6F2;
           background-color: transparent;
-          border: 2px solid white;
+          border: 2px solid var(--accent-soft);
           padding: 0.5rem 1rem;
           border-radius: 0.5rem;
           font-weight: 600;
           transition: all 0.3s;
         }
         .read-more-btn:hover {
-          background-color: white;
-          color: black;
+          background-color: var(--accent);
+          border-color: var(--accent);
+          color: white;
         }
         .blog-info {
           padding: 1rem;
-          background-color: white;
-          border: 1px solid #e5e7eb;
+          background-color: #F7F6F2;
+          border: 1px solid var(--line);
           border-top: none;
           border-radius: 0 0 8px 8px;
         }
@@ -87,18 +89,18 @@ export default function BlogCard({ post }: BlogCardProps) {
           align-items: center;
           gap: 0.5rem;
           font-size: 0.875rem;
-          color: #6b7280;
+          color: #5C5C5C;
           margin-bottom: 0.5rem;
         }
         .blog-title {
           font-size: 1.25rem;
           font-weight: 700;
           margin-bottom: 0.5rem;
-          color: #111827;
+          color: #161616;
         }
         .blog-description {
           font-size: 0.875rem;
-          color: #6b7280;
+          color: #5C5C5C;
           margin-bottom: 0.75rem;
           line-height: 1.5;
         }
@@ -108,8 +110,8 @@ export default function BlogCard({ post }: BlogCardProps) {
           gap: 0.5rem;
         }
         .tag {
-          background-color: #f3f4f6;
-          color: #374151;
+          background-color: var(--accent-soft);
+          color: var(--accent-dark);
           padding: 0.25rem 0.75rem;
           border-radius: 9999px;
           font-size: 0.75rem;
@@ -120,10 +122,11 @@ export default function BlogCard({ post }: BlogCardProps) {
       <div className="blog-card">
         <div className="blog-image">
           {post.image ? (
-            <img
+            <Image
               src={post.image}
               alt={post.title}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              fill
+              style={{ objectFit: 'cover' }}
             />
           ) : (
             <div style={{ 
@@ -133,7 +136,7 @@ export default function BlogCard({ post }: BlogCardProps) {
               alignItems: 'center', 
               justifyContent: 'center',
               fontSize: '3rem',
-              color: '#9ca3af'
+              color: '#5C5C5C'
             }}>
               📝
             </div>

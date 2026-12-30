@@ -87,13 +87,13 @@ The blog system supports basic markdown-like formatting in the `content` field:
 
 ✅ Blog listing page at `/blog`
 ✅ Individual blog post pages at `/blog/[slug]`
-✅ Blog section on homepage with latest posts
+✅ Blog link in the main navigation once at least one post is published
+✅ The empty listing and static export placeholder use `noindex`. Publishing a post enables indexing and replaces the placeholder with real post pages.
 ✅ Responsive card-based layout
 ✅ Tags and metadata (date, author, read time)
 ✅ Navigation integration
 ✅ "View All Posts" link from homepage
 ✅ Back navigation from individual posts
-✅ Three sample blog posts
 
 ### Sample Posts Included
 

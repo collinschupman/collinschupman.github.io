@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+
 interface WorkCardProps {
   title: string
   description: string
@@ -19,7 +21,7 @@ export default function WorkCard({ title, description, image, link }: WorkCardPr
           width: 100%;
           aspect-ratio: 1;
           border-radius: 0 0 8px 8px;
-          border: 1px solid #e5e7eb;
+          border: 1px solid var(--line);
           overflow: hidden;
           position: relative;
           box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
@@ -52,28 +54,29 @@ export default function WorkCard({ title, description, image, link }: WorkCardPr
           margin-top: 0;
           transition: color 0.3s;
           padding: 0.5rem;
-          background-color: #f9fafb;
+          background-color: var(--paper);
           border-radius: 6px 6px 0 0;
-          border: 1px solid #e5e7eb;
+          border: 1px solid var(--line);
           border-bottom: none;
         }
         .work-card:hover .work-title {
-          color: #2563eb;
-          background-color: #eff6ff;
+          color: var(--accent-dark);
+          background-color: var(--accent-soft);
+          border-color: var(--accent);
         }
       `}</style>
       <div className="work-card" style={{ boxShadow: '0 10px 20px rgba(0, 0, 0, 0.15)' }}>
         <h3 className="work-title">{title}</h3>
         <div className="work-image">
           {image ? (
-            <img src={image} alt={title} style={{ width: '100%', height: '100%', objectFit: 'contain', backgroundColor: '#f9fafb' }} />
+            <Image src={image} alt={title} fill style={{ objectFit: 'contain', backgroundColor: '#F7F6F2' }} />
           ) : (
-            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9ca3af' }}>No image</div>
+            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5C5C5C' }}>No image</div>
           )}
           <div className="work-overlay">
             <p style={{ fontSize: '0.875rem', color: 'white', textAlign: 'center', lineHeight: '1.5' }}>{description}</p>
             {link && (
-              <p style={{ fontSize: '0.75rem', color: '#60a5fa', marginTop: '0.75rem' }}>Click to learn more →</p>
+              <p style={{ fontSize: '0.75rem', color: '#F7F6F2', marginTop: '0.75rem' }}>Click to learn more →</p>
             )}
           </div>
         </div>

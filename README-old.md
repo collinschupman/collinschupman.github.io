@@ -25,7 +25,7 @@ audio-portfolio/
 │   └── components/
 │       ├── Navigation.tsx    # Top navigation bar
 │       ├── Footer.tsx        # Footer component
-│       ├── ProjectCard.tsx   # Individual project card
+│       ├── PortfolioCard.tsx # Shared portfolio card
 │       └── ProjectsGrid.tsx  # Grid of projects
 ├── .github/
 │   └── workflows/
@@ -86,19 +86,7 @@ Edit the content in `src/app/page.tsx`:
 
 ### Add Projects
 
-Update the `projects` array in `src/components/ProjectsGrid.tsx`:
-
-```typescript
-const projects = [
-  {
-    title: 'Your Project Title',
-    description: 'Project description',
-    tags: ['Tag1', 'Tag2'],
-    category: 'pro-audio', // or 'gaming'
-  },
-  // Add more projects...
-]
-```
+See the [project fields and category filters](./QUICKSTART.md#2-update-your-projects) for `src/components/ProjectsGrid.tsx`.
 
 ### Customize Styling
 
@@ -110,13 +98,7 @@ Modify these gradients in component files to match your brand.
 
 ### Update Social Links
 
-Update social media links in `src/components/Footer.tsx`:
-
-```typescript
-<a href="https://github.com/yourusername">GitHub</a>
-<a href="https://linkedin.com/in/yourprofile">LinkedIn</a>
-<a href="mailto:your.email@example.com">Email</a>
-```
+Update the shared hero and footer links in `src/components/ContactLinks.tsx`.
 
 ## Deployment to GitHub Pages
 
