@@ -31,6 +31,14 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        {process.env.NODE_ENV === 'production' && (
+          <script
+            type="module"
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token":"9f8f85997b9f492196b8efec443ab945"}'
+          />
+        )}
       </body>
     </html>
   )
