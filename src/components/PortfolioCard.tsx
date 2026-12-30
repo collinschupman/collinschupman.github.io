@@ -3,6 +3,7 @@ import Image from 'next/image'
 export interface PortfolioCardProps {
   title: string
   year: string
+  story?: string
   description: string
   image: string
   imageBackground?: string
@@ -10,11 +11,12 @@ export interface PortfolioCardProps {
   link: string
   tags?: string[]
   recognition?: { label: string; href: string }
+  detailsLink?: { label: string; href: string }
   action?: string
 }
 
 export default function PortfolioCard({
-  title, year, description, image, imageBackground, imageFit = 'contain', link, tags, recognition, action,
+  title, year, story, description, image, imageBackground, imageFit = 'contain', link, tags, recognition, detailsLink, action,
 }: PortfolioCardProps) {
   const external = /^https?:\/\//.test(link)
   return (
@@ -30,7 +32,13 @@ export default function PortfolioCard({
         </a>
       </h3>
       <span className="card-year">{year}</span>
+      {story && <p className="card-story">{story}</p>}
       <p>{description}</p>
+      {detailsLink && (
+        <span className="card-details">
+          <a href={detailsLink.href}>{detailsLink.label} →</a>
+        </span>
+      )}
       {recognition && (
         <span className="card-recognition">
           {recognition.href === link ? recognition.label : (

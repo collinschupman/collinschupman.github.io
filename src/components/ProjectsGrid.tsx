@@ -17,7 +17,9 @@ const featuredProjects: Project[] = [
   {
     title: 'Ear Tuner',
     year: '2026',
-    description: 'Built an open-source tool to personalize system-wide audio for each ear.',
+    story: 'Hearing accessibility shouldn’t depend on which device you own.',
+    description: 'Built an open-source app to tune system-wide audio for each ear.',
+    detailsLink: { label: 'Read the engineering notes', href: '/ear-tuner/engineering' },
     tags: ['Independent', 'Cross-platform', 'Accessibility', 'C++', 'DSP'],
     category: 'Independent',
     image: '/ear-tuner/cover.svg',
@@ -26,7 +28,8 @@ const featuredProjects: Project[] = [
   {
     title: 'Call of Duty: Modern Warfare 4',
     year: '2026',
-    description: 'Helped port audio to Switch 2, integrating APIs, codecs, and pipelines.',
+    story: 'Nintendo players got their first new Call of Duty in over a decade.',
+    description: 'Developed audio APIs, codecs, and pipelines for the Switch 2 port.',
     tags: ['C++', 'C#', 'Game audio'],
     category: 'Games',
     image: '/modernWarfare4.webp',
@@ -36,7 +39,8 @@ const featuredProjects: Project[] = [
   {
     title: 'Output Arcade',
     year: '2018',
-    description: 'Contributed across the stack to a live-service sampler with monthly updates.',
+    story: 'Musicians can try new loops without leaving their recording session.',
+    description: 'Built audio, web UI, and cloud delivery features with the Arcade team.',
     tags: ['C++', 'Audio Engine', 'Web UI', 'Database', 'Web Services'],
     category: 'Creative Tools',
     image: '/arcadeSquare.webp',
@@ -47,7 +51,8 @@ const featuredProjects: Project[] = [
   {
     title: 'Lightweave',
     year: '2019',
-    description: 'Programmed microcontrollers to turn street sounds into waves of light.',
+    story: 'A train rumbles overhead. Waves of light ripple across the underpass.',
+    description: 'Programmed microcontrollers to make the lights respond to city sounds.',
     tags: ['Embedded C/C++', 'Arduino'],
     category: 'Embedded & Interactive',
     image: '/lightweave.webp',
@@ -62,7 +67,7 @@ const featuredProjects: Project[] = [
 ]
 
 const projects: Project[] = [
-  ...featuredProjects,
+  ...featuredProjects.map(project => ({ ...project, story: undefined })),
   {
     title: 'Call of Duty: Black Ops 7',
     year: '2025',
@@ -71,7 +76,6 @@ const projects: Project[] = [
     category: 'Games',
     image: '/bo7Square.webp',
     link: 'https://www.callofduty.com/store/games/blackops7',
-    recognition: recognition.blackOps7,
   },
   {
     title: 'Call of Duty: Black Ops 6',
@@ -109,7 +113,7 @@ const projects: Project[] = [
     description: 'Worked across the audio engine and interface of a granular effects plugin.',
     tags: ['C++', 'Web UI', 'DSP', 'Granular Synthesis'],
     category: 'Creative Tools',
-    image: '/portalSquare.jpg',
+    image: '/portalSquare.webp',
     link: 'https://output.com/products/portal',
     recognition: recognition.portal,
   },
@@ -121,7 +125,6 @@ const projects: Project[] = [
     category: 'Creative Tools',
     image: '/movementSquare.webp',
     link: 'https://output.com/products/movement',
-    recognition: recognition.movement,
   },
   {
     title: 'Murmur Wall',
@@ -162,6 +165,8 @@ const projects: Project[] = [
     recognition: recognition.dataLantern,
   },
 ]
+
+projects.sort((a, b) => Number(b.year) - Number(a.year))
 
 function renderProject(project: Project) {
   return (

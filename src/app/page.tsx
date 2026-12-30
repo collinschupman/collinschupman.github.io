@@ -40,6 +40,7 @@ type PressItem = {
   source: string
   href: string
   youtubeId?: string
+  featured?: boolean
 }
 
 const pressItems: PressItem[] = [
@@ -53,6 +54,7 @@ const pressItems: PressItem[] = [
     title: 'Inside the Modern Warfare 4 port for Nintendo Switch 2',
     year: '2026',
     source: 'Digital Foundry · Technical analysis',
+    featured: true,
     youtubeId: 'RhFZa5rnOII',
     href: 'https://www.digitalfoundry.net/reviews/call-of-duty-modern-warfare-4-works-on-switch-2-despite-a-30fps-campaign-but-poor-input-lag-needs-addressing',
   },
@@ -60,12 +62,14 @@ const pressItems: PressItem[] = [
     title: 'Call of Duty: Modern Warfare 4 on Nintendo Switch 2',
     year: '2026',
     source: 'Nintendo Life · Game review',
+    featured: true,
     href: recognition.modernWarfare4.href,
   },
   {
     title: 'July’s Movers and Shakers: Joining Riot Games',
     year: '2026',
     source: 'PocketGamer.biz · Industry news',
+    featured: true,
     href: 'https://www.pocketgamer.biz/july-2026s-movers-and-shakers/',
   },
   {
@@ -76,21 +80,23 @@ const pressItems: PressItem[] = [
     youtubeId: 'KOjUDyuSC70',
   },
   {
-    title: '2026 Game Audio Network Guild Award nominees',
+    title: 'Black Ops 6 nominated for Best Accessible Audio Design at the 2026 G.A.N.G. Awards',
     year: '2025',
     source: 'Variety · Awards coverage',
+    featured: true,
     href: recognition.blackOps6.href,
   },
   {
     title: 'Call of Duty: Black Ops 7',
     year: '2025',
     source: 'GameSpew · Game review',
-    href: recognition.blackOps7.href,
+    href: 'https://www.gamespew.com/2025/11/call-of-duty-black-ops-7-review/',
   },
   {
     title: 'No Exits on formative concerts and software development',
     year: '2025',
     source: 'Utopian Voids · Band interview',
+    featured: true,
     href: 'https://www.youtube.com/watch?v=MsZJh6zskmk',
     youtubeId: 'MsZJh6zskmk',
   },
@@ -106,9 +112,6 @@ const pressItems: PressItem[] = [
     source: 'Destroy//Exist · Single review',
     href: recognition.modernized.href,
   },
-]
-
-const earlierPressItems: PressItem[] = [
   {
     title: 'Output Thermal: Creative distortion effects',
     year: '2020',
@@ -119,6 +122,7 @@ const earlierPressItems: PressItem[] = [
     title: 'Lightweave: Silver Prize in Responsive Design',
     year: '2020',
     source: 'Design Educates Awards · Team recognition',
+    featured: true,
     href: recognition.lightweave.href,
   },
   {
@@ -143,31 +147,41 @@ const earlierPressItems: PressItem[] = [
     title: 'Output Portal: Granular effects and sound design',
     year: '2019',
     source: 'MusicRadar · Plugin review',
+    featured: true,
     href: recognition.portal.href,
   },
   {
     title: 'Lightweave and the art of lighting Washington’s underpasses',
     year: '2019',
     source: 'The Washington Post · Public art feature',
+    featured: true,
     href: 'https://www.washingtonpost.com/realestate/art-installations-bring-light-and-beauty-where-we-need-it-most/2019/05/02/a8ae0a0c-6c31-11e9-8f44-e8d8bb1df986_story.html',
+  },
+  {
+    title: 'Lightweave: Landscape Architecture winner for installations and structures',
+    year: '2019',
+    source: 'Architecture MasterPrize · Team recognition',
+    href: 'https://architectureprize.com/winners/winner.php?id=3720',
   },
   {
     title: 'Output Arcade: A new approach to loop manipulation',
     year: '2018',
     source: 'Sound On Sound · Instrument review',
+    featured: true,
     href: recognition.arcade.href,
   },
   {
     title: 'Meet the Teenage Girls Changing Creative Engineering',
     year: '2016',
     source: 'Gray Area · Education feature',
+    featured: true,
     href: 'https://grayareaorg.medium.com/meet-the-teenage-girls-changing-creative-engineering-5e81e68ab2ed',
   },
   {
     title: 'Output Movement: Rhythmic modulation and effects',
     year: '2016',
     source: 'MusicRadar · Plugin review',
-    href: recognition.movement.href,
+    href: 'https://www.musicradar.com/reviews/tech/output-movement-641014',
   },
   {
     title: 'Light art in San Francisco and the Bay Bridge lights',
@@ -227,6 +241,9 @@ export default function Home() {
           <div className="hero-copy">
             <p className="hero-eyebrow">Collin Schupman</p>
             <h1>Multidisciplinary Engineer</h1>
+            <p className="hero-credentials">
+              Software engineer at Riot Games. Previously at High Moon Studios, Output, and Future Cities Lab.
+            </p>
             <p className="hero-lede">
               I build games, creative tools, and interactive experiences. I’m happiest when I have the freedom to explore ideas, take ownership of interesting problems, and collaborate with others to make things people genuinely love.
             </p>
@@ -242,6 +259,13 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="projects" className="portfolio-section bg-white">
+        <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
+          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Featured work</h2>
+          <FeaturedProjects />
+        </div>
+      </section>
+
       <CityBanner />
 
       <section id="about" className="about-section">
@@ -249,13 +273,16 @@ export default function Home() {
           <h2 className="page-heading">About me</h2>
           <div className="about-copy">
             <p className="about-lead">
-              I’m a software engineer at <a href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer">Riot Games</a>, where I work across disciplines on an unannounced game.
+              At <a href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer">Riot Games</a>, I work across disciplines on an unannounced game.
             </p>
             <p>
-              I’ve always been drawn to the intersection of creativity and technology, both as an engineer and as an artist. That interest has taken me from game engines and music production software to embedded hardware and interactive public art. I’ve built open-source tools like Ear Tuner on my own, worked on small startup teams, and shipped AAA games with large teams.
+              I’ve always been drawn to the intersection of creativity and technology, both as an engineer and as an artist. I love the moment someone realizes they can shape what happens next, whether they’re making a song or discovering that the lights above them respond to sound.
             </p>
             <p>
-              At Gas Powered Games, I started out as an audio engineer. From there, I developed iOS applications at <a href="https://www.yeti.co/" target="_blank" rel="noopener noreferrer">Yeti</a>, programmed interactive installations at <a href="https://futurecitieslab.com/" target="_blank" rel="noopener noreferrer">Future Cities Lab</a>, and built music production software at <a href="https://output.com/" target="_blank" rel="noopener noreferrer">Output</a>. At <a href="https://www.highmoon.com/" target="_blank" rel="noopener noreferrer">High Moon Studios</a>, I returned to games, developing real-time audio technology for Call of Duty.
+              I started in game audio at Gas Powered Games, then built iOS apps at <a href="https://www.yeti.co/" target="_blank" rel="noopener noreferrer">Yeti</a> and programmed public art at <a href="https://futurecitieslab.com/" target="_blank" rel="noopener noreferrer">Future Cities Lab</a>. At <a href="https://output.com/" target="_blank" rel="noopener noreferrer">Output</a>, our team rethought how we built plugin interfaces and delivered sounds to musicians. We paired a web interface with a native audio engine and brought new sounds straight into Arcade every month.
+            </p>
+            <p>
+              At <a href="https://www.highmoon.com/" target="_blank" rel="noopener noreferrer">High Moon Studios</a>, I returned to games to build audio technology for Call of Duty. I’ve built open-source tools like Ear Tuner on my own, worked on small startup teams, and shipped AAA games with large teams.
             </p>
             <p>
               I earned a bachelor’s degree in <a href="https://dxarts.washington.edu/" target="_blank" rel="noopener noreferrer">Digital Arts and Experimental Media</a> from the University of Washington, with a focus on digital sound synthesis and mechatronics.
@@ -264,31 +291,24 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="projects" className="portfolio-section bg-white">
-        <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
-          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Featured work</h2>
-          <FeaturedProjects />
-        </div>
-      </section>
-
       <section id="expertise" className="expertise-section">
         <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Technical expertise</h2>
         <dl className="expertise-list">
           <div>
             <dt>Real-time systems</dt>
-            <dd>Low-latency processing and SIMD optimization.</dd>
+            <dd>Low-latency processing, multithreading, memory management, profiling, and SIMD optimization.</dd>
           </div>
           <div>
             <dt>Game development</dt>
-            <dd>Console and PC development, engine-level technology, pipelines, developer tools, content creation, and scripting.</dd>
+            <dd>Console and PC development, engine technology, asset pipelines, developer tools, content creation, and scripting.</dd>
           </div>
           <div>
             <dt>Audio programming &amp; DSP</dt>
-            <dd>Digital signal processing, synthesis, audio effects, and plugin development.</dd>
+            <dd>Audio engines, signal processing, synthesis, codecs, and music production software.</dd>
           </div>
           <div>
             <dt>Embedded systems &amp; hardware</dt>
-            <dd>Microcontroller programming, mechatronics, and interactive installations.</dd>
+            <dd>Embedded software, microcontrollers, mechatronics, and interactive installations.</dd>
           </div>
         </dl>
         <h3>Languages &amp; technologies</h3>
@@ -363,14 +383,14 @@ export default function Home() {
       <section id="press" className="portfolio-section">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
           <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Selected press &amp; recognition</h2>
-          <ul className="press-group">{pressItems.map(renderPressItem)}</ul>
+          <ul className="press-group">{pressItems.filter(item => item.featured).map(renderPressItem)}</ul>
           <details>
             <summary className="archive-toggle">
-              <span>Show earlier coverage</span>
-              <span>Hide earlier coverage</span>
+              <span>Show more coverage</span>
+              <span>Hide additional coverage</span>
               <ChevronDown size={18} aria-hidden />
             </summary>
-            <ul className="press-group">{earlierPressItems.map(renderPressItem)}</ul>
+            <ul className="press-group">{pressItems.filter(item => !item.featured).map(renderPressItem)}</ul>
           </details>
         </div>
       </section>

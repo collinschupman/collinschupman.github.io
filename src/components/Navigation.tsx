@@ -1,12 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 
 const links = [
-  { href: '/#about', label: 'About' },
   { href: '/#projects', label: 'Work' },
+  { href: '/#about', label: 'About' },
   { href: '/#expertise', label: 'Expertise' },
   { href: '/#archive', label: 'Archive' },
   { href: '/#activities', label: 'Speaking & writing' },
@@ -16,11 +17,29 @@ const links = [
 
 export default function Navigation({ showBlog }: { showBlog: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  // Native anchors scroll again even if the URL already has the target hash.
+  const SectionLink = usePathname() === '/' ? 'a' : Link
 
   return (
-    <nav className="site-navigation" aria-label="Main">
-      <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
+    <nav
+      className="site-navigation"
+      aria-label="Main"
+      onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setIsMenuOpen(false)
+        }
+      }}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && isMenuOpen) {
+          setIsMenuOpen(false)
+          menuButton.current?.focus()
+        }
+      }}
+    >
+      <SectionLink href="/#main" onClick={() => setIsMenuOpen(false)}>Home</SectionLink>
       <button
+        ref={menuButton}
         type="button"
         onClick={() => setIsMenuOpen(!isMenuOpen)}
         aria-expanded={isMenuOpen}
@@ -31,9 +50,9 @@ export default function Navigation({ showBlog }: { showBlog: boolean }) {
       </button>
       <div id="site-links" data-open={isMenuOpen}>
         {links.map(({ href, label }) => (
-          <Link key={href} href={href} onClick={() => setIsMenuOpen(false)}>
+          <SectionLink key={href} href={href} onClick={() => setIsMenuOpen(false)}>
             {label}
-          </Link>
+          </SectionLink>
         ))}
         {showBlog && <Link href="/blog" onClick={() => setIsMenuOpen(false)}>Blog</Link>}
       </div>

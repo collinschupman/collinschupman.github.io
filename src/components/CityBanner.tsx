@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+function play(element: HTMLVideoElement) {
+  element.play().catch(error => {
+    if (error.name !== 'AbortError') console.warn('Banner playback unavailable', error)
+  })
+}
+
 /** A slow, silent loop in the look of my rhythm game: `name` is its files in public/.
  *  It's a still picture for anyone who prefers less motion, and only plays while
  *  it's on the screen. */
@@ -14,12 +20,23 @@ export default function CityBanner({ name = 'city-banner' }: { name?: string }) 
     const element = video.current
     if (!element) return
     stopped.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let pending: number | undefined
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !stopped.current) element.play().catch(() => {})
-      else element.pause()
-    }, { threshold: 0.1 })
+      window.clearTimeout(pending)
+      if (entry.intersectionRatio < 0.2) {
+        element.pause()
+      } else if (!stopped.current) {
+        // Avoid fetching a whole loop while scrolling past the poster.
+        pending = window.setTimeout(() => {
+          if (!stopped.current) play(element)
+        }, 500)
+      }
+    }, { threshold: 0.2 })
     observer.observe(element)
-    return () => observer.disconnect()
+    return () => {
+      window.clearTimeout(pending)
+      observer.disconnect()
+    }
   }, [])
 
   const toggle = () => {
@@ -27,7 +44,7 @@ export default function CityBanner({ name = 'city-banner' }: { name?: string }) 
     if (!element) return
     stopped.current = !element.paused
     if (stopped.current) element.pause()
-    else element.play().catch(() => {})
+    else play(element)
   }
 
   return (
@@ -41,7 +58,7 @@ export default function CityBanner({ name = 'city-banner' }: { name?: string }) 
         video {
           display: block;
           width: 100%;
-          aspect-ratio: 3 / 1;
+          aspect-ratio: 15 / 4;
           object-fit: cover;
           object-position: 50% 100%;
           -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
@@ -67,7 +84,7 @@ export default function CityBanner({ name = 'city-banner' }: { name?: string }) 
         }
         @media (max-width: 768px) {
           video {
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 20 / 9;
             object-position: 58% 100%;
           }
           button {

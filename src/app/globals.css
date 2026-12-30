@@ -184,7 +184,7 @@ button:focus-visible {
 }
 
 .portfolio-home {
-  --section-space: clamp(3rem, 6vw, 5rem);
+  --section-space: clamp(2.5rem, 5vw, 4rem);
 }
 
 .portfolio-section {
@@ -253,8 +253,7 @@ button:focus-visible {
 }
 
 .hero-section {
-  padding-top: clamp(3rem, 7vw, 6.5rem);
-  padding-bottom: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
 }
 
 .hero-grid {
@@ -295,11 +294,19 @@ button:focus-visible {
   letter-spacing: -0.055em;
 }
 
+.hero-credentials {
+  max-width: 36rem;
+  margin-bottom: 1rem;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
 .hero-lede {
   max-width: 620px;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   color: var(--muted);
-  font-size: clamp(1.125rem, 2vw, 1.35rem);
+  font-size: clamp(1.0625rem, 1.5vw, 1.2rem);
   line-height: 1.55;
 }
 
@@ -307,7 +314,7 @@ button:focus-visible {
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.25rem;
 }
 
 .hero-connect {
@@ -481,6 +488,7 @@ button:focus-visible {
   background: var(--accent-dark);
 }
 
+.card-details,
 .card-recognition {
   margin: 0 0.75rem 1rem;
   color: var(--accent-dark);
@@ -489,6 +497,7 @@ button:focus-visible {
   text-wrap: balance;
 }
 
+.card-details a,
 .card-recognition a {
   position: relative;
   z-index: 2;
@@ -497,6 +506,7 @@ button:focus-visible {
   text-decoration-color: var(--line);
 }
 
+.card-details a:hover,
 .card-recognition a:hover {
   text-decoration-color: currentColor;
 }
@@ -518,6 +528,12 @@ button:focus-visible {
   max-width: 26rem;
   margin-inline: auto;
   text-wrap: balance;
+}
+
+.featured-grid .card-story {
+  color: var(--ink);
+  font-weight: 600;
+  padding-block: 0.875rem 0;
 }
 
 .featured-grid .project-tags {
@@ -746,6 +762,7 @@ details[open] > .archive-toggle svg {
 }
 
 #music .video-preview {
+  width: fit-content;
   margin: 2rem auto 0;
 }
 
@@ -916,14 +933,19 @@ a[href^="#"] {
 @media (max-width: 768px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.25rem;
     justify-items: center;
     text-align: center;
   }
 
   .hero-section {
-    padding-top: 2.5rem;
-    padding-bottom: 3.5rem;
+    padding-block: 1.5rem 2rem;
+  }
+
+  .hero-eyebrow,
+  .hero-copy h1,
+  .hero-actions {
+    margin-bottom: 0.875rem;
   }
 
   .hero-copy {
@@ -941,7 +963,7 @@ a[href^="#"] {
   }
   
   .profile-container {
-    width: min(350px, 82vw);
+    width: min(260px, 54vw);
   }
   
   .section-divider {
@@ -971,10 +993,6 @@ a[href^="#"] {
 }
 
 @media (max-width: 480px) {
-  .profile-container {
-    width: min(300px, 82vw);
-  }
-  
   .hero-connect {
     flex-direction: column;
     gap: 0.75rem;

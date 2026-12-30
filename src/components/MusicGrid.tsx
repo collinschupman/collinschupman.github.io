@@ -44,7 +44,7 @@ export default function MusicGrid() {
           <PortfolioCard key={item.title} {...item} action="Listen on Bandcamp" />
         ))}
       </div>
-      <VideoPreview youtubeId="qUQ3CPBHPZQ" start={2990} title="No Exits live at Utopian Voids · 2025" />
+      <VideoPreview watchOnly youtubeId="qUQ3CPBHPZQ" start={2990} title="No Exits live at Utopian Voids · 2025" />
     </>
   )
 }

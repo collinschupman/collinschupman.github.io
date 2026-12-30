@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="site-footer">
       <h2>Get in touch</h2>
       <ContactLinks />
-      <p>&copy; 2026 Collin Schupman</p>
+      <p>&copy; {new Date().getFullYear()} Collin Schupman</p>
     </footer>
   )
 }

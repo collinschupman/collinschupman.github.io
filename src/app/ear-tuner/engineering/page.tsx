@@ -9,7 +9,8 @@ import s from '../project.module.css'
 const title = 'Inside Ear Tuner | Audio engineering by Collin Schupman'
 const description = 'Four-band compression, stereo localization cues, true peaks, speech detection and SIMD in a real-time C++ headphone processor.'
 const url = `${site}/engineering`
-const snapshot = `${repository}/blob/586529562b00f635b12208da2ad994d2133e55d5`
+const revision = '586529562b00f635b12208da2ad994d2133e55d5'
+const snapshot = `${repository}/blob/${revision}`
 
 export const metadata: Metadata = {
   title, description,
@@ -139,7 +140,7 @@ export default function Engineering() {
             The listening copies are loudness matched; measurements use the unnormalized output.</p>
           <p>Speech sources: <a href="https://www.openslr.org/12/">LibriSpeech</a> and <a href="https://www.tensorflow.org/tutorials/audio/simple_audio">mini Speech Commands</a>,
             both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The archives contain measurements and models, not recordings or listener answers.</p>
-          <a className={s.link} href={`${repository}/tree/feature/dsp-v2/src/native/benchmarks`}>Benchmarks on GitHub <ArrowUpRight size={16} aria-hidden /></a>
+          <a className={s.link} href={`${repository}/tree/${revision}/src/native/benchmarks`}>Benchmarks on GitHub <ArrowUpRight size={16} aria-hidden /></a>
         </div>
         <div className={s.files}>
           <a href="/ear-tuner/spatial.zip" download><Download size={20} aria-hidden /> Stereo cues &amp; speech baseline <small>ZIP</small></a>

@@ -32,20 +32,20 @@ npm run build
 ## 🎨 Customization (What You Need to Change)
 
 ### 1. Update Your Personal Info
-**File:** `src/app/page.tsx` (lines 8-25)
+**File:** `src/app/page.tsx`
 
 Change:
-- Hero section heading: "Audio Programming Excellence"
+- Hero heading, current role, and previous studios
 - Description text
 - Call-to-action buttons
 
 ### 2. Update Your Projects
 **File:** `src/components/ProjectsGrid.tsx`
 
-Keep the four highlighted projects in `featuredProjects` in display order. The `projects` array includes those entries automatically, so add other projects only to `projects`. **Explore all projects** opens the full archive, with filters for `Games`, `Creative Tools`, `Embedded & Interactive`, and `Independent`.
+Keep the four highlighted projects in `featuredProjects` in display order. Give each a short `story` about the people or experience, followed by a `description` of the engineering contribution. Keep each to two lines. The archive uses only the description and sorts by four-digit `year`, newest first. Add other projects only to `projects`. Use `detailsLink` for an optional internal write-up. **Explore all projects** opens the full archive, with filters for `Games`, `Creative Tools`, `Embedded & Interactive`, and `Independent`.
 ```typescript
 const projects = [
-  ...featuredProjects,
+  ...featuredProjects.map(project => ({ ...project, story: undefined })),
   {
     title: 'Your Real Project',
     year: '2026',
@@ -60,7 +60,7 @@ const projects = [
 ```
 
 ### 3. Update Your Experience
-**File:** `src/app/page.tsx` (lines 140-180)
+**File:** `src/app/page.tsx` (About me and Technical expertise)
 
 Change:
 - Job titles and dates
@@ -82,12 +82,14 @@ The homepage uses `public/social-preview.jpg` for link previews and `src/app/fav
 
 The City, Ride, and Orbit banners each use three files in `public/`: `<name>-banner.mp4` (1296 × 432), `<name>-banner-small.mp4` (960 × 320 for City, 1200 × 400 for Ride and Orbit), and `<name>-banner.webp` for initial loading and reduced motion. Keep each pair of videos in sync as silent 30 fps H.264 loops with fast start and a 3:1 frame. Compare file size and line detail before recompressing an existing loop.
 
+The display crops to 15:4 on desktop and 20:9 on mobile. Automatic playback waits until at least 20% of a banner has been visible for half a second. Check both crops and the static poster when replacing media.
+
 ### 6. Update Selected Press & Recognition
-In `src/app/page.tsx`, keep `pressItems` and `earlierPressItems` in reverse chronological order. Move older entries into `earlierPressItems` to put them behind **Show earlier coverage**. Put undated sources last and omit `year`.
+In `src/app/page.tsx`, keep `pressItems` in reverse chronological order, with undated sources last (omit `year`). Set `featured: true` on a selection across disciplines. The remaining entries appear under **Show more coverage**.
 
 For a card with a verified award, nomination, or favorable review, add one short `label` and source `href` to `src/data/recognition.ts` and reference it from the card’s `recognition` field. Reuse the same `href` for matching press entries. Omit recognition when there is no strong source.
 
-Add a `youtubeId` to a press item to show a video beside its article. Featured projects and music use `VideoPreview` with a `youtubeId`, a title and an optional `start` time in seconds. Players load only when a visitor opens a preview.
+Add a `youtubeId` to a press item to show a video beside its article. Featured projects and music use `VideoPreview` with a `youtubeId`, a title and an optional `start` time in seconds. Players load only when a visitor opens a preview. For videos that cannot play embedded, use `watchOnly` to open YouTube directly at the specified time.
 
 ## 🌐 Deploy to GitHub Pages
 

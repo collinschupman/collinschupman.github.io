@@ -7,7 +7,7 @@ import Project, { preview, repository, site } from './Project'
 import s from './project.module.css'
 
 const title = 'Ear Tuner | Collin Schupman'
-const description = 'Personalize system-wide headphone audio for each ear on Windows, macOS, Linux, and Steam Deck.'
+const description = 'Ear Tuner is an open-source accessibility tool. Personalize system-wide headphone audio for each ear on Windows, macOS, Linux, and Steam Deck.'
 
 export const metadata: Metadata = {
   title, description,
@@ -66,11 +66,14 @@ export default function EarTuner() {
           <p className={s.label}>System-wide audio</p>
           <h1>Ear Tuner</h1>
           <p className={s.lead}>
-            Ear Tuner makes computer audio more personal and accessible. Adjust how
-            each ear hears sound independently, whether you’re playing games,
-            listening to music, watching movies, or joining a call.
+            I’m building Ear Tuner to make hearing personalization and accessibility
+            tools open source and available on as many platforms as possible.
           </p>
-          <p className={s.lead}>Open source and available on Windows, macOS, Linux, and Steam Deck.</p>
+          <p className={s.lead}>
+            Want clearer voices in one ear or a little more bass in the other?
+            Tune each ear independently across games, music, movies, and calls with one set of headphone settings.
+          </p>
+          <p className={s.lead}>Try the desktop previews for Windows, macOS, and Linux, or the Steam Deck beta.</p>
         </div>
         <Comparison />
         <div className={s.actions}>
