@@ -107,7 +107,9 @@ This portfolio uses `collinschupman.com`. GitHub Actions deployments use the Pag
 3. In Cloudflare, set the apex A and AAAA records to [GitHub Pages' addresses](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Point the `www` CNAME at `collinschupman.github.io`. Use **DNS only** for these records.
 4. Once GitHub issues the certificate, enable **Enforce HTTPS** and check both hostnames.
 
-If the domain changes, update the links in `README.md`, the `site` constants in `src/app/page.tsx` and `src/app/ear-tuner/Project.tsx`, and the address on `public/social-preview.jpg`.
+If the domain changes, update the links in `README.md`, the `site` constants in `src/app/page.tsx` and `src/app/ear-tuner/Project.tsx`, `src/app/sitemap.ts`, `public/robots.txt`, and the address on `public/social-preview.jpg`.
+
+The static export generates `/sitemap.xml` from the public pages and published blog posts. The empty blog and its placeholder are excluded. Add new standalone pages to `src/app/sitemap.ts`. Submit the sitemap in Google Search Console after verifying the domain and HTTPS.
 
 ---
 
