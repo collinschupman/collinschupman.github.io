@@ -100,29 +100,14 @@ Your portfolio will be live at: `https://yourusername.github.io/audio-portfolio`
 
 ## Option 3: Custom Domain
 
-If you have a custom domain (e.g., `youraudioportfolio.com`):
+This portfolio uses `collinschupman.com`. GitHub Actions deployments use the Pages custom domain setting, not a `CNAME` file in `public/`.
 
-### Step 1: Add CNAME File
+1. [Verify the domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) in your GitHub account's Pages settings. Keep the verification TXT record in DNS.
+2. In the repository's **Settings → Pages**, select **GitHub Actions** and save the apex domain under **Custom domain**.
+3. In Cloudflare, set the apex A and AAAA records to [GitHub Pages' addresses](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Point the `www` CNAME at `collinschupman.github.io`. Use **DNS only** for these records.
+4. Once GitHub issues the certificate, enable **Enforce HTTPS** and check both hostnames.
 
-Create a file named `CNAME` in the `public/` directory with your domain:
-
-```
-youraudioportfolio.com
-```
-
-### Step 2: Configure DNS
-
-Follow GitHub's [custom domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site):
-
-- For apex domain: Add A records
-- For subdomain: Add CNAME record
-
-### Step 3: GitHub Pages Settings
-
-1. Go to repository settings → **Pages**
-2. Select **GitHub Actions**
-3. In "Custom domain", enter your domain
-4. Check "Enforce HTTPS"
+If the domain changes, update the links in `README.md`, the `site` constants in `src/app/page.tsx` and `src/app/ear-tuner/Project.tsx`, and the address on `public/social-preview.jpg`.
 
 ---
 

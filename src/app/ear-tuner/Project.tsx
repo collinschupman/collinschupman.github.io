@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import s from './project.module.css'
 
 export const repository = 'https://github.com/collinschupman/ear-tuner'
-export const site = 'https://collinschupman.github.io/ear-tuner'
+export const site = 'https://collinschupman.com/ear-tuner'
 export const preview = {
   url: `${site}/social-preview.jpg`,
   width: 1200,

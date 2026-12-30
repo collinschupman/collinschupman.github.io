@@ -1,6 +1,6 @@
 # Collin Schupman
 
-[Portfolio](https://collinschupman.github.io/) · [Featured work](https://collinschupman.github.io/#projects) · [Speaking and writing](https://collinschupman.github.io/#activities)
+[Portfolio](https://collinschupman.com/) · [Featured work](https://collinschupman.com/#projects) · [Speaking and writing](https://collinschupman.com/#activities)
 
 I build games, creative tools, and interactive experiences. This site brings together my work on Call of Duty, music software at Output, interactive public art, and independent open-source projects.
 

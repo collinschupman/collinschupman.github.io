@@ -9,7 +9,7 @@ import ActivitiesGrid from '@/components/ActivitiesGrid'
 import MusicGrid from '@/components/MusicGrid'
 import VideoPreview from '@/components/VideoPreview'
 
-const site = 'https://collinschupman.github.io/'
+const site = 'https://collinschupman.com/'
 const preview = {
   url: `${site}social-preview.jpg`,
   width: 1200,
