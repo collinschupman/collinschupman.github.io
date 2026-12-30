@@ -7,9 +7,9 @@
     </g>
   </defs>
 
-  <path fill="#eeece6" d="M0 0h800v800H0z"/>
+  <path fill="#100e11" d="M0 0h800v800H0z"/>
 
-  <g fill="#161616" aria-label="Ear Tuner" transform="translate(180 86) scale(.8)">
+  <g fill="#f2f1ef" aria-label="Ear Tuner" transform="translate(180 86) scale(.8)">
     <path d="M0 0h65v16H19v20h41v16H19v22h47v16H0Z"/>
     <path fill-rule="evenodd" d="M75 71c0-14 11-21 31-22l13-1v-3c0-7-4-10-12-10-7 0-11 3-12 8H78c1-14 12-22 30-22 19 0 29 8 29 25v44h-17v-8c-5 7-12 10-22 10-14 0-23-8-23-21Zm44-11-11 1c-10 1-15 3-15 9 0 5 4 8 11 8 9 0 15-6 15-13Z"/>
     <path id="r" d="M149 23h18v12c4-10 11-14 23-13v18c-15-2-23 4-23 18v32h-18Z"/>
@@ -19,20 +19,20 @@
     <path fill-rule="evenodd" d="M499 61h-47c1 11 7 17 17 17 7 0 11-3 13-8h17c-3 14-15 22-31 22-21 0-34-14-34-35 0-22 13-36 33-36 21 0 34 15 32 40Zm-47-12h29c-1-9-6-14-14-14s-13 5-15 14Z"/>
     <use xlink:href="#r" x="360"/>
   </g>
-  <path d="M358 207h84" stroke="#c65f32" stroke-width="8" stroke-linecap="round"/>
+  <path d="M358 207h84" stroke="#f14426" stroke-width="8"/>
 
-  <g color="#c65f32">
+  <g color="#f14426">
     <use xlink:href="#ear" transform="translate(32 87) scale(.57)"/>
     <path d="M280 405v-48M320 405v-60M360 405v-88M400 405v-116M440 405v-132M480 405v-120M520 405v-92M560 405v-66M600 405v-46M640 405v-34M680 405v-30M720 405v-36"
       stroke="currentColor" stroke-width="24" stroke-linecap="round"/>
   </g>
-  <g color="#161616">
+  <g color="#f2f1ef">
     <use xlink:href="#ear" transform="translate(236 317) scale(-.57 .57)"/>
     <path d="M280 635v-76M320 635v-62M360 635v-42M400 635v-30M440 635v-36M480 635v-54M520 635v-80M560 635v-112M600 635v-132M640 635v-122M680 635v-94M720 635v-70"
       stroke="currentColor" stroke-width="24" stroke-linecap="round"/>
   </g>
-  <g text-anchor="middle" font-family="monospace" font-size="34" font-weight="500" fill="#161616">
-    <text x="136" y="439" letter-spacing="4" fill="#994521">LEFT</text>
+  <g text-anchor="middle" font-family="monospace" font-size="34" font-weight="500" fill="#f2f1ef">
+    <text x="136" y="439" letter-spacing="4" fill="#ff6148">LEFT</text>
     <text x="136" y="669" letter-spacing="4">RIGHT</text>
   </g>
 </svg>

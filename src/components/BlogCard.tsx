@@ -19,13 +19,13 @@ export default function BlogCard({ post }: BlogCardProps) {
         .blog-image {
           width: 100%;
           aspect-ratio: 16 / 9;
-          border-radius: 8px 8px 0 0;
+          border-radius: var(--radius) var(--radius) 0 0;
           border: 1px solid var(--line);
           overflow: hidden;
           position: relative;
           box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
           transition: box-shadow 0.3s;
-          background-color: #EEECE6;
+          background-color: var(--surface);
         }
         .blog-image:hover {
           box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
@@ -47,14 +47,14 @@ export default function BlogCard({ post }: BlogCardProps) {
           opacity: 1;
         }
         .overlay-title {
-          color: #F7F6F2;
+          color: var(--ink);
           font-size: 1.25rem;
           font-weight: 700;
           text-align: center;
           margin-bottom: 0.5rem;
         }
         .overlay-description {
-          color: #F7F6F2;
+          color: var(--ink);
           font-size: 0.875rem;
           text-align: center;
           margin-bottom: 1rem;
@@ -64,43 +64,43 @@ export default function BlogCard({ post }: BlogCardProps) {
           display: flex;
           align-items: center;
           gap: 0.5rem;
-          color: #F7F6F2;
+          color: var(--ink);
           background-color: transparent;
-          border: 2px solid var(--accent-soft);
+          border: 2px solid var(--accent);
           padding: 0.5rem 1rem;
-          border-radius: 0.5rem;
+          border-radius: var(--radius);
           font-weight: 600;
           transition: all 0.3s;
         }
         .read-more-btn:hover {
           background-color: var(--accent);
           border-color: var(--accent);
-          color: white;
+          color: var(--paper);
         }
         .blog-info {
           padding: 1rem;
-          background-color: #F7F6F2;
+          background-color: var(--paper);
           border: 1px solid var(--line);
           border-top: none;
-          border-radius: 0 0 8px 8px;
+          border-radius: 0 0 var(--radius) var(--radius);
         }
         .blog-meta {
           display: flex;
           align-items: center;
           gap: 0.5rem;
           font-size: 0.875rem;
-          color: #5C5C5C;
+          color: var(--muted);
           margin-bottom: 0.5rem;
         }
         .blog-title {
           font-size: 1.25rem;
           font-weight: 700;
           margin-bottom: 0.5rem;
-          color: #161616;
+          color: var(--ink);
         }
         .blog-description {
           font-size: 0.875rem;
-          color: #5C5C5C;
+          color: var(--muted);
           margin-bottom: 0.75rem;
           line-height: 1.5;
         }
@@ -113,7 +113,7 @@ export default function BlogCard({ post }: BlogCardProps) {
           background-color: var(--accent-soft);
           color: var(--accent-dark);
           padding: 0.25rem 0.75rem;
-          border-radius: 9999px;
+          border-radius: var(--radius);
           font-size: 0.75rem;
           font-weight: 500;
         }
@@ -136,7 +136,7 @@ export default function BlogCard({ post }: BlogCardProps) {
               alignItems: 'center', 
               justifyContent: 'center',
               fontSize: '3rem',
-              color: '#5C5C5C'
+              color: 'var(--muted)'
             }}>
               📝
             </div>

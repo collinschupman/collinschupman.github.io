@@ -78,6 +78,8 @@ Change:
 ### 5. Update Homepage Assets
 Use `public/` for optimized card images. Set `imageFit: 'contain'` for artwork that should not be cropped to a square. Keep descriptions to two lines at the narrowest card width.
 
+The portfolio, blog, and Ear Tuner share the Carbon palette in `src/app/globals.css`. Use silver text on near-black surfaces, vermilion with dark text for primary actions, and the lighter accent for links. `public/print-grain.webp` tiles behind static sections. The portrait's monochrome halftone is applied in CSS; the original stays in color. The standalone listening lab embeds its own styles for offline use.
+
 The homepage uses `public/social-preview.jpg` for link previews and `src/app/favicon.ico` for the browser icon. Ear Tuner and its engineering page share `public/ear-tuner/social-preview.jpg`. Both previews are 1200 × 630. If the site moves, update the URLs in `src/app/page.tsx` and `src/app/ear-tuner/Project.tsx`.
 
 The City, Ride, and Orbit banners each use three files in `public/`: `<name>-banner.mp4` (1296 × 432), `<name>-banner-small.mp4` (960 × 320 for City, 1200 × 400 for Ride and Orbit), and `<name>-banner.webp` for initial loading and reduced motion. Keep each pair of videos in sync as silent 30 fps H.264 loops with fast start and a 3:1 frame. Compare file size and line detail before recompressing an existing loop.

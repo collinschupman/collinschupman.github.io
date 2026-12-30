@@ -221,13 +221,10 @@ export default function Home() {
     <div className="portfolio-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       {/* Hero Section */}
-      <section className="hero-section mx-auto px-6" style={{ maxWidth: '1280px' }}>
-        <div className="hero-grid">
+      <section className="hero-section">
+        <div className="hero-grid mx-auto px-6" style={{ maxWidth: '1280px' }}>
           <div className="profile-container">
-            <div 
-              className="relative overflow-hidden flex-shrink-0 profile-image" 
-              style={{ borderRadius: '12px', boxShadow: '0 18px 45px rgba(22, 22, 22, 0.16)' }}
-            >
+            <div className="relative overflow-hidden flex-shrink-0 profile-image">
               <Image
                 src="/profile-portrait.webp"
                 alt="Collin Schupman"
@@ -259,7 +256,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="projects" className="portfolio-section bg-white">
+      <section id="projects" className="portfolio-section panel">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
           <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Featured work</h2>
           <FeaturedProjects />
@@ -346,7 +343,7 @@ export default function Home() {
 
       <CityBanner name="ride-banner" />
 
-      <section id="archive" className="portfolio-section bg-white">
+      <section id="archive" className="portfolio-section panel">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
           <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Project archive</h2>
           <ProjectArchive />
@@ -369,7 +366,7 @@ export default function Home() {
       <CityBanner name="orbit-banner" />
 
       {/* Music Section */}
-      <section id="music" className="portfolio-section bg-white">
+      <section id="music" className="portfolio-section panel">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
           <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Music</h2>
           <p className="music-intro">

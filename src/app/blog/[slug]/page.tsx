@@ -28,12 +28,12 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
   if (!post) {
     return (
-      <div className="text-black min-h-screen flex items-center justify-center" style={{ backgroundColor: '#F7F6F2' }}>
+      <div className="text-black min-h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--paper)' }}>
         <div className="text-center">
           <h1 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1rem' }}>404</h1>
-          <p style={{ fontSize: '1.25rem', color: '#5C5C5C', marginBottom: '2rem' }}>Blog post not found</p>
+          <p style={{ fontSize: '1.25rem', color: 'var(--muted)', marginBottom: '2rem' }}>Blog post not found</p>
           <Link href="/blog" style={{ 
-            color: '#161616',
+            color: 'var(--ink)',
             textDecoration: 'none',
             display: 'inline-flex',
             alignItems: 'center',
@@ -48,14 +48,14 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   }
 
   return (
-    <div className="text-black min-h-screen" style={{ backgroundColor: '#F7F6F2' }}>
+    <div className="text-black min-h-screen" style={{ backgroundColor: 'var(--paper)' }}>
       {/* Blog Post Header */}
       <article className="mx-auto px-6 pt-32 pb-16" style={{ maxWidth: '800px' }}>
         {/* Back Button */}
         <Link 
           href="/blog" 
           style={{ 
-            color: '#5C5C5C',
+            color: 'var(--muted)',
             textDecoration: 'none',
             display: 'inline-flex',
             alignItems: 'center',
@@ -77,7 +77,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           flexWrap: 'wrap',
           gap: '1rem', 
           fontSize: '0.875rem', 
-          color: '#5C5C5C',
+          color: 'var(--muted)',
           marginBottom: '1.5rem'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -107,7 +107,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           fontSize: 'clamp(2rem, 5vw, 3rem)',
           fontWeight: 800,
           marginBottom: '1rem',
-          color: '#161616',
+          color: 'var(--ink)',
           lineHeight: 1.2
         }}>
           {post.title}
@@ -116,7 +116,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         {/* Description */}
         <p style={{
           fontSize: '1.25rem',
-          color: '#5C5C5C',
+          color: 'var(--muted)',
           marginBottom: '2rem',
           lineHeight: 1.6
         }}>
@@ -137,7 +137,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                 backgroundColor: 'var(--accent-soft)',
                 color: 'var(--accent-dark)',
                 padding: '0.25rem 0.75rem',
-                borderRadius: '9999px',
+                borderRadius: 'var(--radius)',
                 fontSize: '0.75rem',
                 fontWeight: 500
               }}
@@ -153,7 +153,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             position: 'relative',
             width: '100%',
             aspectRatio: '16 / 9',
-            borderRadius: '0.75rem',
+            borderRadius: 'var(--radius)',
             overflow: 'hidden',
             marginBottom: '3rem',
             boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)'

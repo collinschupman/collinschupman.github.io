@@ -20,7 +20,7 @@ export default function WorkCard({ title, description, image, link }: WorkCardPr
         .work-image {
           width: 100%;
           aspect-ratio: 1;
-          border-radius: 0 0 8px 8px;
+          border-radius: 0 0 var(--radius) var(--radius);
           border: 1px solid var(--line);
           overflow: hidden;
           position: relative;
@@ -49,13 +49,13 @@ export default function WorkCard({ title, description, image, link }: WorkCardPr
         .work-title {
           font-size: 0.9rem;
           font-weight: 600;
-          color: black;
+          color: var(--ink);
           text-align: center;
           margin-top: 0;
           transition: color 0.3s;
           padding: 0.5rem;
           background-color: var(--paper);
-          border-radius: 6px 6px 0 0;
+          border-radius: var(--radius) var(--radius) 0 0;
           border: 1px solid var(--line);
           border-bottom: none;
         }
@@ -69,14 +69,14 @@ export default function WorkCard({ title, description, image, link }: WorkCardPr
         <h3 className="work-title">{title}</h3>
         <div className="work-image">
           {image ? (
-            <Image src={image} alt={title} fill style={{ objectFit: 'contain', backgroundColor: '#F7F6F2' }} />
+            <Image src={image} alt={title} fill style={{ objectFit: 'contain', backgroundColor: 'var(--paper)' }} />
           ) : (
-            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5C5C5C' }}>No image</div>
+            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--muted)' }}>No image</div>
           )}
           <div className="work-overlay">
             <p style={{ fontSize: '0.875rem', color: 'white', textAlign: 'center', lineHeight: '1.5' }}>{description}</p>
             {link && (
-              <p style={{ fontSize: '0.75rem', color: '#F7F6F2', marginTop: '0.75rem' }}>Click to learn more →</p>
+              <p style={{ fontSize: '0.75rem', color: 'var(--ink)', marginTop: '0.75rem' }}>Click to learn more →</p>
             )}
           </div>
         </div>
