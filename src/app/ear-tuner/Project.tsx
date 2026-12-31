@@ -9,7 +9,7 @@ export const preview = {
   url: `${site}/social-preview.jpg`,
   width: 1200,
   height: 630,
-  alt: 'Ear Tuner by Collin Schupman — personalize system-wide audio for each ear.',
+  alt: 'Ear Tuner by Collin Schupman — adjust headphone audio for each ear.',
 }
 
 export default function Project({ children, engineering = false }: {

@@ -111,7 +111,7 @@ If the domain changes, update the links in `README.md`, the `site` constants in 
 
 The static export generates `/sitemap.xml` from the public pages and published blog posts. The empty blog and its placeholder are excluded. Add new standalone pages to `src/app/sitemap.ts`. Keep the Google verification TXT record in DNS and check the submitted sitemap in Google Search Console under **Sitemaps**.
 
-Cloudflare Web Analytics uses **Enable with JS Snippet installation** because GitHub Pages is DNS only. Production builds include the cookieless beacon in `src/app/layout.tsx`. Use only the public snippet token from **Web Analytics → Manage site**, never an API key. `npm run dev` and the standalone `public/ear-tuner/listening.html` lab do not load the beacon.
+Cloudflare Web Analytics uses **Enable with JS Snippet installation** because GitHub Pages is DNS only. Production builds include the cookieless beacon in `src/app/layout.tsx`. Use only the public snippet token from **Web Analytics → Manage site**, never an API key. `npm run dev` does not load the beacon.
 
 ---
 

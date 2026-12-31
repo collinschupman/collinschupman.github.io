@@ -70,7 +70,7 @@
   letter-spacing: 0.08em;
 }
 .project .label { gap: 0.65rem; color: var(--orange); margin-bottom: 1rem; }
-.hero, .setup, .study, .data, .lab {
+.hero, .setup, .study, .data {
   display: grid;
   align-items: center;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -105,7 +105,7 @@
 
 /* The two rendered channels share the cursor's five-second time axis. */
 .comparison, .instrument { min-width: 0; container-type: inline-size; }
-.deck, .lab {
+.deck {
   background: #eeece6;
   color: var(--ink);
   border: 1px solid var(--rule);
@@ -212,19 +212,9 @@
   height: auto;
 }
 .guide h3 { margin-bottom: 1rem; }
-.lab {
-  grid-template-columns: 1.3fr 1fr;
-  padding: clamp(2rem, 5vw, 4.5rem);
-}
-.lab p:not(.label) { margin-top: 1rem; }
-.lab .primary { margin-top: 1.5rem; }
-.labNotes { border-left: 1px solid var(--rule); padding-left: clamp(2rem, 5vw, 4rem); font-size: 0.95rem; }
-.labNotes strong { font-size: 1.1rem; }
-.labNotes a { display: inline-block; margin-top: 0.95rem; font-size: 0.875rem; }
 .next { padding-block: var(--space); }
 .next h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); }
 .next a { flex-shrink: 0; }
-.lab + .next { border-top: 0; }
 
 .intro { padding: var(--space) 0 2.7rem; }
 .intro h1 { font-size: clamp(2.8rem, 5.5vw, 4.5rem); }
@@ -318,9 +308,8 @@
 }
 @media (max-width: 880px) {
   .wrap { max-width: 650px; }
-  .hero, .setup, .lab, .study, .data { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .hero, .setup, .study, .data { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
   .hero h1 { font-size: clamp(3rem, 11vw, 4.5rem); }
-  .labNotes { border-left: 0; border-top: 1px solid var(--rule); padding: 1.5rem 0 0; }
   .next { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
   .flow { flex-direction: column; gap: 0.5rem; padding: 1.45rem; }
   .flow li { flex-direction: column; gap: 0.5rem; }
@@ -329,7 +318,6 @@
 @media (max-width: 768px) {
   /* The portfolio's global mobile spacing targets all sections. */
   .project section { margin-top: 0 !important; padding-block: var(--space) !important; }
-  .project .lab { padding: 2rem !important; }
 }
 @media (max-width: 550px) {
   .header { min-height: 0; flex-direction: column; align-items: flex-start; padding: 1rem 0 1.35rem; }
@@ -346,7 +334,6 @@
   .platforms summary svg { grid-column: 2; grid-row: 1 / 3; }
   .guide { grid-template-columns: 1fr; padding: 1.5rem; }
   .guide img { width: min(100%, 16rem); margin: auto; }
-  .project .lab { padding: 1.6rem !important; }
   .instrument { padding: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {

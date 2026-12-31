@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Download } from 'lucide-react'
+import { ArrowDown, ArrowRight, ChevronDown, Download } from 'lucide-react'
 import Comparison from './Comparison'
 import Project, { preview, repository, site } from './Project'
 import s from './project.module.css'
 
 const title = 'Ear Tuner | Collin Schupman'
-const description = 'Ear Tuner is an open-source accessibility project for personalizing headphone audio independently for each ear.'
+const description = 'Ear Tuner is an early open-source project for adjusting headphone audio independently for each ear.'
 
 export const metadata: Metadata = {
   title, description,
@@ -28,6 +28,8 @@ const platforms = [
       Requires Decky Loader. Leave the ZIP closed. In Decky settings, enable
       Developer mode under General, then choose <strong>Developer → Install Plugin from ZIP File</strong>.
       Open Ear Tuner in Quick Access. Keep your headphones selected in SteamOS.
+      The beta is not yet in the Decky Plugin Store. Its ZIP was tested on a Steam Machine;
+      the same ZIP has not had equivalent testing on a Steam Deck.
     </>,
   },
   {
@@ -55,7 +57,8 @@ const platforms = [
     file: 'Ear-Tuner-Linux-x86_64.tar.gz',
     instructions: <>
       Ubuntu 24.04 or equivalent on x86-64. Check the release notes for PipeWire
-      and WebKitGTK requirements. Extract the archive and run the AppImage.
+      and other system requirements. Extract the archive and run the AppImage.
+      Without FUSE, use <code>--appimage-extract-and-run</code>.
       Don’t use the desktop app and the Decky plugin at the same time.
     </>,
   },
@@ -66,29 +69,35 @@ export default function EarTuner() {
     <Project>
       <div className={s.hero} id="listen">
         <div>
-          <p className={s.label}>System-wide audio</p>
+          <p className={s.label}>Independent headphone settings</p>
           <h1>Ear Tuner</h1>
           <p className={s.lead}>
-            I’m building Ear Tuner to make hearing personalization and accessibility
-            tools open source and available on as many platforms as possible.
+            I’m building Ear Tuner to make audio personalization and accessibility
+            open source and easy to access across as many platforms as possible.
           </p>
           <p className={s.lead}>
-            Want clearer voices in one ear or a little more bass in the other?
-            Tune each ear independently across games, music, movies, and calls with one set of headphone settings.
+            Inspired by features like Audio Focus and Call of Duty’s Asymmetric Hearing Compensation,
+            I couldn’t find an open-source PC alternative. Ear Tuner aims to bring together
+            efficient, modern DSP and intuitive interfaces across platforms.
           </p>
-          <p className={s.lead}>Try the macOS and Linux desktop previews or the Steam Deck beta. Windows is an unsupported experiment.</p>
+          <p className={s.lead}>
+            Adjust the frequency focus and strength for each ear while listening to games or other audio.
+            Voices changes the whole mix in that frequency range; it does not isolate speech.
+          </p>
+          <p className={s.lead}>These are early builds for stereo headphones, not clinical hearing tools.
+            Desktop Preview 1 has had build and UI checks; live routing and playback need more testing.
+            Windows is an unsupported experiment.</p>
         </div>
         <Comparison />
         <div className={s.actions}>
           <a className={s.primary} href="#get">Get Ear Tuner <ArrowDown size={18} aria-hidden /></a>
-          <a className={s.link} href="#lab">Listening lab <ArrowDown size={16} aria-hidden /></a>
         </div>
       </div>
 
       <section className={s.setup} id="get">
         <div>
           <h2>Get Ear Tuner</h2>
-          <p>Choose your platform. These are free, early builds.</p>
+          <p>Choose your platform. These are free, early builds and do not include the latest audio-engine changes in the source repository.</p>
           <div className={s.platforms}>
             {platforms.map(({ name, version = 'Desktop preview 1', release = `${repository}/releases`, tag = 'desktop-preview.1', file, instructions }, index) => (
               <details key={name} name="platform" open={index === 0}>
@@ -123,30 +132,11 @@ export default function EarTuner() {
         </div>
       </section>
 
-      <section id="lab" className={s.lab}>
-        <div>
-          <p className={s.label}>Listening lab</p>
-          <h2>Compare by ear</h2>
-          <p>Compare settings without seeing their names. The 22 rounds include
-            word identification, direction and comfort, with some experimental settings.</p>
-          <a className={s.primary} href="/ear-tuner/listening.html" target="_blank" rel="noopener noreferrer">
-            Open listening lab <ArrowUpRight size={18} aria-hidden />
-          </a>
-        </div>
-        <div className={s.labNotes}>
-          <strong>About five minutes</strong>
-          <p>Use stereo headphones at low volume with Ear Tuner and other processing off.
-            This is a comparison, not a hearing test.</p>
-          <p>No microphone or uploads. Answers stay in the tab unless you save them.</p>
-          <a href="/ear-tuner/listening.html" download="Ear-Tuner-Listening.html">Download for offline use (13.4 MiB)</a>
-        </div>
-      </section>
-
       <div className={s.next}>
         <div>
           <p className={s.label}>Engineering notes</p>
           <h2>How it works</h2>
-          <p>Explore the C++ engine, measurements and experiments.</p>
+          <p>Explore how the C++ audio engine works and what has shipped.</p>
         </div>
         <Link className={s.link} href="/ear-tuner/engineering">Inside the engine <ArrowRight size={18} aria-hidden /></Link>
       </div>

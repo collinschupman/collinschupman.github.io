@@ -6,11 +6,11 @@ I build games, creative tools, and interactive experiences. This site brings tog
 
 ## Ear Tuner
 
-My goal is to make hearing personalization and accessibility tools open source and available on as many platforms as possible. Ear Tuner lets you adjust your headphone audio independently for each ear across games, music, movies, and calls.
+My goal is to make hearing personalization and accessibility tools open source and available on as many platforms as possible. Ear Tuner is an early project for adjusting headphone audio independently for each ear; available builds and audio routing vary by platform.
 
 - [Shared C++ audio engine and desktop previews](https://github.com/collinschupman/ear-tuner)
 - [Steam Deck plugin and setup guide](https://github.com/collinschupman/decky-ear-tuner-plugin)
-- [Interactive engineering notes](./src/app/ear-tuner/engineering/page.tsx) on stereo cues, speech detection, and real-time processing
+- [Engineering notes](./src/app/ear-tuner/engineering/page.tsx) on the audio engine and release status
 
 ## Running the site
 

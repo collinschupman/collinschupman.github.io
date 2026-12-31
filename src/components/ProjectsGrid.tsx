@@ -17,8 +17,8 @@ const featuredProjects: Project[] = [
   {
     title: 'Ear Tuner',
     year: '2026',
-    story: 'Hearing accessibility shouldn’t depend on which device you own.',
-    description: 'Built an open-source app to tune system-wide audio for each ear.',
+    story: 'Audio personalization and accessibility should be open and easy to access.',
+    description: 'Building an open-source headphone tool with per-ear controls and efficient DSP across platforms.',
     detailsLink: { label: 'Read the engineering notes', href: '/ear-tuner/engineering' },
     tags: ['Independent', 'Cross-platform', 'Accessibility', 'C++', 'DSP'],
     category: 'Independent',
