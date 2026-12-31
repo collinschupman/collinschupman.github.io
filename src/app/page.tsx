@@ -221,13 +221,10 @@ export default function Home() {
     <div className="portfolio-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       {/* Hero Section */}
-      <section className="hero-section mx-auto px-6" style={{ maxWidth: '1280px' }}>
-        <div className="hero-grid">
+      <section className="hero-section">
+        <div className="hero-grid mx-auto px-6" style={{ maxWidth: '1280px' }}>
           <div className="profile-container">
-            <div 
-              className="relative overflow-hidden flex-shrink-0 profile-image" 
-              style={{ borderRadius: '12px', boxShadow: '0 18px 45px rgba(22, 22, 22, 0.16)' }}
-            >
+            <div className="relative overflow-hidden flex-shrink-0 profile-image">
               <Image
                 src="/profile-portrait.webp"
                 alt="Collin Schupman"
@@ -242,7 +239,7 @@ export default function Home() {
             <p className="hero-eyebrow">Collin Schupman</p>
             <h1>Multidisciplinary Engineer</h1>
             <p className="hero-credentials">
-              Software engineer at Riot Games. Previously at High Moon Studios, Output, and Future Cities Lab.
+              Software engineer at <strong>Riot Games</strong>. Previously at <strong>High Moon Studios</strong>, <strong>Output</strong>, and <strong>Future Cities Lab</strong>.
             </p>
             <p className="hero-lede">
               I build games, creative tools, and interactive experiences. I’m happiest when I have the freedom to explore ideas, take ownership of interesting problems, and collaborate with others to make things people genuinely love.
@@ -259,7 +256,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="projects" className="portfolio-section bg-white">
+      <section id="projects" className="portfolio-section panel">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
           <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Featured work</h2>
           <FeaturedProjects />
@@ -276,7 +273,7 @@ export default function Home() {
               At <a href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer">Riot Games</a>, I work across disciplines on an unannounced game.
             </p>
             <p>
-              I’ve always been drawn to the intersection of creativity and technology, both as an engineer and as an artist. I love the moment someone realizes they can shape what happens next, whether they’re making a song or discovering that the lights above them respond to sound.
+              I’ve always been drawn to the intersection of creativity and technology, both as an engineer and as an artist.
             </p>
             <p>
               I started in game audio at Gas Powered Games, then built iOS apps at <a href="https://www.yeti.co/" target="_blank" rel="noopener noreferrer">Yeti</a> and programmed public art at <a href="https://futurecitieslab.com/" target="_blank" rel="noopener noreferrer">Future Cities Lab</a>. At <a href="https://output.com/" target="_blank" rel="noopener noreferrer">Output</a>, our team rethought how we built plugin interfaces and delivered sounds to musicians. We paired a web interface with a native audio engine and brought new sounds straight into Arcade every month.
@@ -346,7 +343,7 @@ export default function Home() {
 
       <CityBanner name="ride-banner" />
 
-      <section id="archive" className="portfolio-section bg-white">
+      <section id="archive" className="portfolio-section panel">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
           <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Project archive</h2>
           <ProjectArchive />
@@ -369,7 +366,7 @@ export default function Home() {
       <CityBanner name="orbit-banner" />
 
       {/* Music Section */}
-      <section id="music" className="portfolio-section bg-white">
+      <section id="music" className="portfolio-section panel">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
           <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Music</h2>
           <p className="music-intro">

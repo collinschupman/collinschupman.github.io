@@ -1,6 +1,21 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+
+const LOOKS = [
+  {
+    id: 'night',
+    blend: 'lighten',
+    scenery: '0.117 -0.558 -0.117 0 0.594  0.242 -0.560 -0.242 0 0.594  1.367 -0.569 -1.367 0 0.607  0 0 0 1 0',
+    solid: '-0.388 -1.000 0.388 0 1.031  -0.262 -1.002 0.262 0 1.031  0.877 -0.999 -0.877 0 1.031  0 0 0 1 0',
+  },
+  {
+    id: 'day',
+    blend: 'darken',
+    scenery: '-0.986 0.574 0.986 0 0.415  -0.935 0.573 0.935 0 0.415  0.378 0.536 -0.378 0 0.412  0 0 0 1 0',
+    solid: '-0.484 1.014 0.484 0 -0.020  -0.433 1.013 0.433 0 -0.020  0.874 0.970 -0.874 0 -0.016  0 0 0 1 0',
+  },
+] as const
 
 function play(element: HTMLVideoElement) {
   element.play().catch(error => {
@@ -52,8 +67,7 @@ export default function CityBanner({ name = 'city-banner' }: { name?: string }) 
       <style jsx>{`
         .city-banner {
           position: relative;
-          max-width: 1760px;
-          margin: 0 auto;
+          background: var(--black);
         }
         video {
           display: block;
@@ -61,8 +75,13 @@ export default function CityBanner({ name = 'city-banner' }: { name?: string }) 
           aspect-ratio: 15 / 4;
           object-fit: cover;
           object-position: 50% 100%;
-          -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+          filter: var(--night);
+        }
+        :global(html[data-theme='dark']) .city-banner {
+          background: var(--ink);
+        }
+        :global(html[data-theme='dark']) video {
+          filter: var(--day);
         }
         button {
           position: absolute;
@@ -93,8 +112,23 @@ export default function CityBanner({ name = 'city-banner' }: { name?: string }) 
           }
         }
       `}</style>
+      {/* Preview until the loops are re-rendered. Night: dark scenery for the light site.
+          Day: light scenery for the dark site. Scenery is muted; the dilate/erode pass drops the
+          small dots so the player and boxes can be laid back on top at full strength. */}
+      <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+        {LOOKS.map(look => (
+          <filter key={look.id} id={`${name}-${look.id}`} colorInterpolationFilters="sRGB">
+            <feMorphology in="SourceGraphic" operator="dilate" radius="2" />
+            <feMorphology operator="erode" radius="2" />
+            <feColorMatrix type="matrix" values={look.solid} result="solid" />
+            <feColorMatrix in="SourceGraphic" type="matrix" values={look.scenery} />
+            <feBlend in2="solid" mode={look.blend} />
+          </filter>
+        ))}
+      </svg>
       <video
         ref={video}
+        style={{ '--night': `url(#${name}-night)`, '--day': `url(#${name}-day)` } as CSSProperties}
         muted
         loop
         playsInline

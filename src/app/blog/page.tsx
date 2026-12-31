@@ -9,20 +9,20 @@ export const metadata = {
 
 export default function BlogPage() {
   return (
-    <div className="text-black min-h-screen" style={{ backgroundColor: '#F7F6F2' }}>
+    <div className="text-black min-h-screen" style={{ backgroundColor: 'var(--paper)' }}>
       {/* Blog Header */}
       <section className="mx-auto px-6 pt-32 pb-16" style={{ maxWidth: '1280px' }}>
         <h1 className="page-heading" style={{
           fontSize: 'clamp(2.5rem, 5vw, 4rem)',
           fontWeight: 800,
           marginBottom: '1rem',
-          color: '#161616'
+          color: 'var(--ink)'
         }}>
           Blog
         </h1>
         <p style={{
           fontSize: 'clamp(1rem, 2vw, 1.25rem)',
-          color: '#5C5C5C',
+          color: 'var(--muted)',
           maxWidth: '800px',
           lineHeight: 1.6
         }}>

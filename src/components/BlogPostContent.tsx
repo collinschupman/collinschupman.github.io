@@ -10,7 +10,7 @@ export default function BlogPostContent({ content }: BlogPostContentProps) {
       style={{
         fontSize: '1.125rem',
         lineHeight: 1.8,
-        color: '#5C5C5C'
+        color: 'var(--muted)'
       }}
       className="blog-content"
     >
@@ -20,21 +20,21 @@ export default function BlogPostContent({ content }: BlogPostContentProps) {
           font-weight: 700;
           margin-top: 2rem;
           margin-bottom: 1rem;
-          color: #161616;
+          color: var(--ink);
         }
         .blog-content :global(h2) {
           font-size: 1.5rem;
           font-weight: 700;
           margin-top: 2rem;
           margin-bottom: 1rem;
-          color: #161616;
+          color: var(--ink);
         }
         .blog-content :global(h3) {
           font-size: 1.25rem;
           font-weight: 600;
           margin-top: 1.5rem;
           margin-bottom: 0.75rem;
-          color: #161616;
+          color: var(--ink);
         }
         .blog-content :global(p) {
           margin-bottom: 1.5rem;
@@ -49,20 +49,20 @@ export default function BlogPostContent({ content }: BlogPostContentProps) {
         }
         .blog-content :global(strong) {
           font-weight: 600;
-          color: #161616;
+          color: var(--ink);
         }
         .blog-content :global(code) {
-          background-color: #EEECE6;
+          background-color: var(--surface);
           padding: 0.125rem 0.375rem;
           border-radius: 0.25rem;
           font-size: 0.875em;
           font-family: 'IBM Plex Mono', monospace;
         }
         .blog-content :global(pre) {
-          background-color: #161616;
-          color: #F7F6F2;
+          background-color: var(--ink);
+          color: var(--paper);
           padding: 1rem;
-          border-radius: 0.5rem;
+          border-radius: var(--radius);
           overflow-x: auto;
           margin-bottom: 1.5rem;
         }
@@ -72,11 +72,11 @@ export default function BlogPostContent({ content }: BlogPostContentProps) {
           color: inherit;
         }
         .blog-content :global(blockquote) {
-          border-left: 4px solid #CFCBC2;
+          border-left: 4px solid var(--line);
           padding-left: 1rem;
           margin: 1.5rem 0;
           font-style: italic;
-          color: #5C5C5C;
+          color: var(--muted);
         }
       `}</style>
       {/* Render markdown-style content */}

@@ -1,14 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f7f6f2;
-  --ink: #161616;
-  --muted: #5c5c5c;
-  --line: #cfcbc2;
-  --surface: #eeece6;
-  --accent: #c65f32;
-  --accent-dark: #994521;
-  --accent-soft: #f4e3d8;
+  color-scheme: light;
+  --paper: #f2f2ef;
+  --ink: #111112;
+  --muted: #454544;
+  --line: #989897;
+  --surface: #d7d7d2;
+  --panel: #e4e4df;
+  --black: #111112;
+  --accent: #5c5c5a;
+  --accent-dark: #111112;
+  --accent-soft: #d7d7d2;
+  --highlight: #454544;
+  --signal: #111112;
+  --button-bg: #111112;
+  --radius: 3px;
+  --grain: url('/print-grain.webp');
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111112;
+  --ink: #f2f2ef;
+  --muted: #bdbdb9;
+  --line: #4c4c50;
+  --surface: #29292c;
+  --panel: #1b1b1d;
+  --accent: #a9a9a6;
+  --accent-dark: #f2f2ef;
+  --accent-soft: #29292c;
+  --highlight: #c9c9c6;
+  --signal: #f2f2ef;
+  --button-bg: #f2f2ef;
 }
 
 @font-face {
@@ -72,19 +96,30 @@ main .text-blue-800 {
 
 main .text-blue-600:hover,
 main .text-blue-800:hover {
-  color: var(--accent-dark) !important;
+  color: var(--accent) !important;
 }
 
 main a:hover {
-  color: var(--accent-dark);
+  color: var(--accent);
 }
 
 main a:focus-visible,
+main summary:focus-visible,
 .site-navigation a:focus-visible,
 .site-footer a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus, var(--accent));
   outline-offset: 3px;
+}
+
+.site-navigation,
+.site-footer {
+  --focus: var(--highlight);
+}
+
+::selection {
+  color: var(--paper);
+  background: var(--accent-dark);
 }
 
 .skip-link {
@@ -131,8 +166,8 @@ button:focus-visible {
   transition: color 0.2s ease;
 }
 
-.site-navigation a:hover {
-  color: var(--accent-dark);
+.site-navigation :is(a, button):hover {
+  color: var(--highlight);
 }
 
 .site-navigation button {
@@ -191,6 +226,22 @@ button:focus-visible {
   padding-block: var(--section-space);
 }
 
+.hero-section,
+.portfolio-section,
+.about-section {
+  --grain-base: var(--paper);
+  background-color: var(--grain-base);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--grain-base) 85%, transparent), color-mix(in srgb, var(--grain-base) 85%, transparent)),
+    var(--grain);
+  background-blend-mode: normal, overlay;
+}
+
+.portfolio-section.panel,
+.about-section {
+  --grain-base: var(--panel);
+}
+
 .portfolio-home .section-heading {
   font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.2;
@@ -204,8 +255,7 @@ button:focus-visible {
   width: 3rem;
   height: 0.25rem;
   margin: 1rem auto 0;
-  border-radius: 9999px;
-  background: var(--accent);
+  background: var(--signal);
 }
 
 .page-heading::after {
@@ -214,7 +264,7 @@ button:focus-visible {
 
 .section-divider-line {
   height: 1px;
-  background: linear-gradient(to right, transparent, var(--accent) 20%, var(--line) 50%, var(--accent) 80%, transparent);
+  background: var(--line);
 }
 
 .hero-primary-link,
@@ -223,7 +273,7 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  border-radius: 9999px;
+  border-radius: var(--radius);
   padding: 0.75rem 1.25rem;
   font-weight: 700;
   text-decoration: none;
@@ -231,25 +281,24 @@ button:focus-visible {
 }
 
 .hero-primary-link {
-  background: var(--accent-dark);
-  border: 1px solid var(--accent-dark);
-  color: white !important;
+  background: var(--button-bg);
+  border: 1px solid var(--button-bg);
+  color: var(--paper) !important;
 }
 
 .hero-primary-link:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: white !important;
+  background: var(--highlight);
+  border-color: var(--highlight);
 }
 
 .hero-secondary-link {
-  border: 1px solid var(--line);
+  border: 1px solid #787479;
   color: var(--ink) !important;
 }
 
 .hero-secondary-link:hover {
   border-color: var(--accent);
-  color: var(--accent-dark) !important;
+  color: var(--accent) !important;
 }
 
 .hero-section {
@@ -269,6 +318,13 @@ button:focus-visible {
 
 .profile-image {
   aspect-ratio: 1;
+  isolation: isolate;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+.profile-image img {
+  filter: grayscale(1) contrast(1.05);
 }
 
 .hero-copy {
@@ -276,13 +332,26 @@ button:focus-visible {
 }
 
 .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   margin-bottom: 1.25rem;
-  color: var(--accent-dark);
+  padding: 0.375rem 0.625rem;
+  color: var(--paper);
+  background: var(--ink);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--paper);
+  border-radius: 50%;
 }
 
 .hero-copy h1 {
@@ -298,8 +367,14 @@ button:focus-visible {
   max-width: 36rem;
   margin-bottom: 1rem;
   font-size: clamp(1rem, 1.5vw, 1.2rem);
-  font-weight: 600;
+  color: var(--muted);
+  font-weight: 400;
   text-wrap: balance;
+}
+
+.hero-credentials strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .hero-lede {
@@ -345,17 +420,15 @@ button:focus-visible {
   min-height: 44px;
   gap: 0.5rem;
   color: var(--accent-dark);
+  text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
 .contact-links a:hover {
-  text-decoration: underline;
+  color: var(--accent);
 }
 
 .about-section {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
   padding: var(--section-space) 6rem;
 }
 
@@ -398,10 +471,15 @@ button:focus-visible {
 }
 
 .about-copy a {
-  color: var(--accent-dark);
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+
+.about-copy a:hover {
+  color: var(--highlight);
+  text-decoration-thickness: 2px;
 }
 
 .expertise-section {
@@ -479,13 +557,13 @@ button:focus-visible {
   height: 44px;
   border: 1px solid rgb(255 255 255 / 70%);
   border-radius: 50%;
-  background: rgb(22 22 22 / 85%);
+  background: var(--black);
   color: white;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
 }
 
 .featured-item .video-preview:is(:hover, :focus-visible) {
-  background: var(--accent-dark);
+  background: var(--accent);
+  color: var(--paper);
 }
 
 .card-details,
@@ -508,13 +586,14 @@ button:focus-visible {
 
 .card-details a:hover,
 .card-recognition a:hover {
+  color: var(--accent);
   text-decoration-color: currentColor;
 }
 
 .featured-grid .card-image {
   order: -1;
   margin-top: 0;
-  border-radius: 11px 11px 0 0;
+  border-radius: var(--radius) var(--radius) 0 0;
 }
 
 .featured-grid h3 {
@@ -574,8 +653,8 @@ details[open] > .archive-toggle svg {
   cursor: pointer;
   min-height: 44px;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
   font-size: 0.875rem;
   font-weight: 600;
   transition: background-color 160ms, border-color 160ms;
@@ -588,9 +667,9 @@ details[open] > .archive-toggle svg {
 }
 
 .project-filters button[aria-pressed="true"] {
-  color: white;
-  border-color: var(--accent-dark);
-  background: var(--accent-dark);
+  color: var(--paper);
+  border-color: var(--signal);
+  background: var(--signal);
 }
 
 #activities .portfolio-grid {
@@ -616,8 +695,7 @@ details[open] > .archive-toggle svg {
   text-align: center;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgb(22 22 22 / 7%);
+  border-radius: var(--radius);
   transition: transform 180ms, box-shadow 180ms, border-color 180ms;
 }
 
@@ -640,12 +718,12 @@ details[open] > .archive-toggle svg {
   position: absolute;
   inset: 0;
   z-index: 1;
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 
 .portfolio-card:has(.card-link:is(:hover, :focus-visible)) {
   border-color: var(--accent);
-  box-shadow: 0 10px 20px rgb(22 22 22 / 12%);
+  box-shadow: 0 3px 0 var(--accent);
   transform: translateY(-3px);
 }
 
@@ -681,9 +759,9 @@ details[open] > .archive-toggle svg {
 }
 
 .project-tags li {
-  color: var(--accent-dark);
-  background: var(--accent-soft);
-  border-radius: 999px;
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: 2px;
   font-size: 0.75rem;
   padding: 0.2rem 0.5rem;
 }
@@ -694,7 +772,7 @@ details[open] > .archive-toggle svg {
   width: 100%;
   margin-top: auto;
   overflow: hidden;
-  border-radius: 0 0 11px 11px;
+  border-radius: 0 0 var(--radius) var(--radius);
   background: var(--surface);
 }
 
@@ -744,8 +822,8 @@ details[open] > .archive-toggle svg {
   flex: none;
   width: clamp(6rem, 14vw, 9rem);
   aspect-ratio: 16 / 9;
-  background: var(--ink);
-  border-radius: 8px;
+  background: var(--black);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -757,7 +835,7 @@ details[open] > .archive-toggle svg {
   position: relative;
   padding: 0.5rem;
   color: white;
-  background: rgb(22 22 22 / 85%);
+  background: var(--black);
   border-radius: 50%;
 }
 
@@ -767,9 +845,10 @@ details[open] > .archive-toggle svg {
 }
 
 .video-dialog {
+  color: var(--ink);
   width: min(56rem, 94vw, 145dvh);
   margin: auto;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--paper);
 }
 
@@ -834,20 +913,21 @@ details[open] > .archive-toggle svg {
 .press-group li > div > a {
   color: var(--accent-dark);
   font-size: 1.125rem;
+  text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
-.press-group a:hover {
-  text-decoration: underline;
+.press-group li > div > a:hover {
+  color: var(--accent);
 }
 
 .blog-link:hover .blog-title {
-  color: var(--accent-dark);
+  color: var(--accent);
 }
 
 .site-footer {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--panel);
+  color: var(--ink);
   padding: 3.5rem 1rem 2rem;
   text-align: center;
 }
@@ -864,11 +944,15 @@ details[open] > .archive-toggle svg {
 }
 
 .site-footer a {
-  color: var(--accent-soft);
+  color: var(--ink);
+}
+
+.site-footer a:hover {
+  color: var(--accent);
 }
 
 .site-footer p {
-  color: var(--line);
+  color: var(--muted);
   font-size: 0.875rem;
 }
 

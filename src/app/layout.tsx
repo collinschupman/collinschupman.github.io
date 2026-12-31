@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Footer from '@/components/Footer'
 import Navigation from '@/components/Navigation'
+import ThemePreview from '@/components/ThemePreview'
 import { blogPosts } from '@/data/blogPosts'
 
 const title = 'Collin Schupman - Multidisciplinary Engineer'
@@ -31,6 +32,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        {process.env.NODE_ENV === 'development' && <ThemePreview />}
         {process.env.NODE_ENV === 'production' && (
           <script
             type="module"
