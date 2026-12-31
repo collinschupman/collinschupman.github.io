@@ -7,7 +7,7 @@ import Project, { preview, repository, site } from './Project'
 import s from './project.module.css'
 
 const title = 'Ear Tuner | Collin Schupman'
-const description = 'Ear Tuner is an open-source accessibility tool. Personalize system-wide headphone audio for each ear on Windows, macOS, Linux, and Steam Deck.'
+const description = 'Ear Tuner is an open-source accessibility project for personalizing headphone audio independently for each ear.'
 
 export const metadata: Metadata = {
   title, description,
@@ -40,11 +40,14 @@ const platforms = [
   },
   {
     name: 'Windows',
+    version: 'Unsupported experiment',
     file: 'Ear-Tuner-Windows-x64.zip',
     instructions: <>
-      This unsigned x64 preview needs WebView2, the Visual C++ runtime and <a href="https://vb-audio.com/Cable/">VB-CABLE</a>.
-      Extract the ZIP and run Ear Tuner. In the app, select CABLE Output and your headphones.
-      Only then switch Windows playback to CABLE Input. <strong>Restore headphone playback before quitting.</strong>
+      Windows is not currently supported. This unsigned x64 experiment needs WebView2, the Visual C++ runtime
+      and <a href="https://vb-audio.com/Cable/">VB-CABLE</a>. It processes only audio routed through the cable;
+      apps using another output bypass it. Extract the ZIP and run Ear Tuner, then select CABLE Output and
+      your headphones before switching Windows playback to CABLE Input. <strong>Restore headphone playback
+      before quitting.</strong> If the app stops unexpectedly, restore it in Windows Sound settings to hear audio again.
     </>,
   },
   {
@@ -73,7 +76,7 @@ export default function EarTuner() {
             Want clearer voices in one ear or a little more bass in the other?
             Tune each ear independently across games, music, movies, and calls with one set of headphone settings.
           </p>
-          <p className={s.lead}>Try the desktop previews for Windows, macOS, and Linux, or the Steam Deck beta.</p>
+          <p className={s.lead}>Try the macOS and Linux desktop previews or the Steam Deck beta. Windows is an unsupported experiment.</p>
         </div>
         <Comparison />
         <div className={s.actions}>
@@ -97,7 +100,7 @@ export default function EarTuner() {
                 <p>{instructions}</p>
                 <div className={s.actions}>
                   <a className={s.link} href={`${release}/download/${tag}/${file}`}>
-                    <Download size={17} aria-hidden /> Download for {name}
+                    <Download size={17} aria-hidden /> {name === 'Windows' ? 'Download Windows experiment' : `Download for ${name}`}
                   </a>
                   <a href={`${release}/tag/${tag}`}>Setup &amp; checksums</a>
                 </div>
