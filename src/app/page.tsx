@@ -227,7 +227,7 @@ export default function Home() {
               </div>
             </div>
             <div className="intro-copy">
-              <p>I build games and the technology behind them. I specialize in real-time audio, systems programming, and tools for creative people.</p>
+              <p>I build games and the technology behind them, with domain expertise in engineering and audio.</p>
               <p>
                 I’ve helped build interactive public art at <a href="https://futurecitieslab.com/" target="_blank" rel="noopener noreferrer">Future Cities Lab</a>, software instruments, effects, and DAWs at <a href="https://output.com/" target="_blank" rel="noopener noreferrer">Output</a>, and audio technology for Call of Duty at <a href="https://www.highmoon.com/" target="_blank" rel="noopener noreferrer">High Moon Studios</a>. Today, I work across disciplines on an unannounced game at <a href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer">Riot Games</a>.
               </p>
