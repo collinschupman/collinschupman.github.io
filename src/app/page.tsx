@@ -211,7 +211,7 @@ export default function Home() {
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
           <header className="intro-title">
             <h1>Collin Schupman</h1>
-            <p>video games, audio</p>
+            <p>Video Games &amp; Audio</p>
           </header>
           <div className="hero-grid">
             <div className="profile-container">
@@ -227,7 +227,7 @@ export default function Home() {
               </div>
             </div>
             <div className="intro-copy">
-              <p>I build games and the technology behind them, with domain expertise in engineering and audio.</p>
+              <p>I’m a game developer with a background in engineering and audio.</p>
               <p>
                 I’ve helped build interactive public art at <a href="https://futurecitieslab.com/" target="_blank" rel="noopener noreferrer">Future Cities Lab</a>, software instruments, effects, and DAWs at <a href="https://output.com/" target="_blank" rel="noopener noreferrer">Output</a>, and audio technology for Call of Duty at <a href="https://www.highmoon.com/" target="_blank" rel="noopener noreferrer">High Moon Studios</a>. Today, I work across disciplines on an unannounced game at <a href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer">Riot Games</a>.
               </p>
@@ -248,7 +248,7 @@ export default function Home() {
       {/* Activities Section */}
       <section id="activities" className="portfolio-section">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
-          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Speaking, writing &amp; mentorship</h2>
+          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Speaking, writing, and mentorship</h2>
           <ActivitiesGrid />
         </div>
       </section>
@@ -257,9 +257,6 @@ export default function Home() {
       <section id="music" className="portfolio-section panel">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
           <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Music</h2>
-          <p className="music-intro">
-            In No Exits, I play drums and synthesizers and help produce our recordings.
-          </p>
           <MusicGrid />
         </div>
       </section>
@@ -281,7 +278,7 @@ export default function Home() {
       </section>
 
       <section id="wip" className="portfolio-section panel">
-        <h2 className="section-heading text-3xl font-bold text-center tracking-tight">One more thing</h2>
+        <h2 className="section-heading text-3xl font-bold text-center tracking-tight">After hours</h2>
         <p className="mt-6 mb-10 text-center">A glimpse of a personal game in progress.</p>
         <CityBanner name="ride-blue" />
       </section>

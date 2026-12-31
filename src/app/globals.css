@@ -330,11 +330,6 @@ button:focus-visible {
   color: var(--accent);
 }
 
-.music-intro {
-  color: var(--muted);
-  line-height: 1.65;
-}
-
 .featured-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -480,7 +475,8 @@ details[open] > .archive-toggle svg {
   background: var(--signal);
 }
 
-#activities .portfolio-grid {
+#activities .portfolio-grid,
+#music .portfolio-grid {
   margin-top: 2.5rem;
 }
 
@@ -509,7 +505,7 @@ details[open] > .archive-toggle svg {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  transition: transform 180ms, box-shadow 180ms, border-color 180ms;
+  transition: border-color 180ms;
 }
 
 /* Keep partial rows centered with the same card width as a full row. */
@@ -536,8 +532,6 @@ details[open] > .archive-toggle svg {
 
 .portfolio-card:has(.card-link:is(:hover, :focus-visible)) {
   border-color: var(--accent);
-  box-shadow: 0 3px 0 var(--accent);
-  transform: translateY(-3px);
 }
 
 .portfolio-card h3 {
@@ -604,12 +598,6 @@ details[open] > .archive-toggle svg {
   .portfolio-card:not(:has(.card-link:is(:hover, :focus-visible))) .card-action {
     opacity: 0;
   }
-}
-
-.music-intro {
-  max-width: 40rem;
-  margin: 1.5rem auto 2.5rem;
-  text-align: center;
 }
 
 .video-preview {

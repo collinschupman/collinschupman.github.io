@@ -41,7 +41,12 @@ export default function MusicGrid() {
     <>
       <div className="portfolio-grid">
         {music.map(item => (
-          <PortfolioCard key={item.title} {...item} action="Listen on Bandcamp" />
+          <PortfolioCard
+            key={item.title}
+            {...item}
+            tags={['Drums', 'Synthesizers', 'Co-production']}
+            action="Listen on Bandcamp"
+          />
         ))}
       </div>
       <VideoPreview watchOnly youtubeId="qUQ3CPBHPZQ" start={2990} title="No Exits live at Utopian Voids · 2025" />
