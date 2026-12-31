@@ -2,11 +2,10 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Footer from '@/components/Footer'
 import Navigation from '@/components/Navigation'
-import ThemePreview from '@/components/ThemePreview'
 import { blogPosts } from '@/data/blogPosts'
 
-const title = 'Collin Schupman - Multidisciplinary Engineer'
-const description = 'Collin Schupman is a software engineer at Riot Games. His work spans games, real-time systems, audio software, and interactive installations.'
+const title = 'Collin Schupman - Video Games & Audio'
+const description = 'Collin Schupman builds games and real-time audio systems. Explore his work on Call of Duty, Ear Tuner, Output Arcade, and interactive public art.'
 
 export const metadata: Metadata = {
   title,
@@ -25,14 +24,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="flex flex-col min-h-screen">
+      {/* Extensions such as Grammarly add attributes to body before hydration */}
+      <body className="flex flex-col min-h-screen" suppressHydrationWarning>
         <a className="skip-link" href="#main">Skip to content</a>
         <Navigation showBlog={blogPosts.length > 0} />
         <main id="main" tabIndex={-1} className="flex-grow">
           {children}
         </main>
         <Footer />
-        {process.env.NODE_ENV === 'development' && <ThemePreview />}
         {process.env.NODE_ENV === 'production' && (
           <script
             type="module"

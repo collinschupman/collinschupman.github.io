@@ -6,10 +6,10 @@ import { recognition } from '@/data/recognition'
 import PortfolioCard, { type PortfolioCardProps } from './PortfolioCard'
 import VideoPreview, { type VideoPreviewProps } from './VideoPreview'
 
-const filters = ['All', 'Games', 'Creative Tools', 'Embedded & Interactive', 'Independent'] as const
+const filters = ['All', 'Games', 'Creative Tools', 'Embedded & Interactive'] as const
 type Filter = typeof filters[number]
 type Project = PortfolioCardProps & {
-  category: Exclude<Filter, 'All'>
+  category: Exclude<Filter, 'All'> | 'Independent'
   video?: VideoPreviewProps
 }
 
@@ -17,8 +17,8 @@ const featuredProjects: Project[] = [
   {
     title: 'Ear Tuner',
     year: '2026',
-    story: 'Hearing accessibility shouldn’t depend on which device you own.',
-    description: 'Built an open-source app to tune system-wide audio for each ear.',
+    story: 'Players can boost bass in one ear and higher frequencies in the other.',
+    description: 'Building an open-source C++ audio engine that uses SIMD to compress four frequency bands in parallel.',
     detailsLink: { label: 'Read the engineering notes', href: '/ear-tuner/engineering' },
     tags: ['Independent', 'Cross-platform', 'Accessibility', 'C++', 'DSP'],
     category: 'Independent',
@@ -29,7 +29,7 @@ const featuredProjects: Project[] = [
     title: 'Call of Duty: Modern Warfare 4',
     year: '2026',
     story: 'Nintendo players got their first new Call of Duty in over a decade.',
-    description: 'Developed audio APIs, codecs, and pipelines for the Switch 2 port.',
+    description: 'Led audio engineering for the Nintendo Switch 2 port of Call of Duty, covering real-time audio platform bring-up, codecs, asset pipelines, and developer tools.',
     tags: ['C++', 'C#', 'Game audio'],
     category: 'Games',
     image: '/modernWarfare4.webp',
@@ -40,7 +40,7 @@ const featuredProjects: Project[] = [
     title: 'Output Arcade',
     year: '2018',
     story: 'Musicians can try new loops without leaving their recording session.',
-    description: 'Built audio, web UI, and cloud delivery features with the Arcade team.',
+    description: 'Helped build Arcade’s native audio engine, web interface, and cloud delivery system for new sounds.',
     tags: ['C++', 'Audio Engine', 'Web UI', 'Database', 'Web Services'],
     category: 'Creative Tools',
     image: '/arcadeSquare.webp',
@@ -52,7 +52,7 @@ const featuredProjects: Project[] = [
     title: 'Lightweave',
     year: '2019',
     story: 'A train rumbles overhead. Waves of light ripple across the underpass.',
-    description: 'Programmed microcontrollers to make the lights respond to city sounds.',
+    description: 'Programmed microcontrollers in C/C++ to turn street sounds into patterns of light.',
     tags: ['Embedded C/C++', 'Arduino'],
     category: 'Embedded & Interactive',
     image: '/lightweave.webp',
@@ -67,7 +67,6 @@ const featuredProjects: Project[] = [
 ]
 
 const projects: Project[] = [
-  ...featuredProjects.map(project => ({ ...project, story: undefined })),
   {
     title: 'Call of Duty: Black Ops 7',
     year: '2025',
@@ -202,7 +201,7 @@ export function ProjectArchive() {
     }}>
       <summary className="archive-toggle">
         <span>Explore all projects</span>
-        <span>Close archive</span>
+        <span>Show fewer projects</span>
         <ChevronDown size={18} aria-hidden />
       </summary>
       <div className="project-filters" role="group" aria-label="Filter projects by category">

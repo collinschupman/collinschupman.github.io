@@ -19,22 +19,6 @@
   --grain: url('/print-grain.webp');
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #111112;
-  --ink: #f2f2ef;
-  --muted: #bdbdb9;
-  --line: #4c4c50;
-  --surface: #29292c;
-  --panel: #1b1b1d;
-  --accent: #a9a9a6;
-  --accent-dark: #f2f2ef;
-  --accent-soft: #29292c;
-  --highlight: #c9c9c6;
-  --signal: #f2f2ef;
-  --button-bg: #f2f2ef;
-}
-
 @font-face {
   font-family: 'Libre Franklin';
   src: url('/fonts/LibreFranklin-Variable.ttf') format('truetype');
@@ -227,8 +211,7 @@ button:focus-visible {
 }
 
 .hero-section,
-.portfolio-section,
-.about-section {
+.portfolio-section {
   --grain-base: var(--paper);
   background-color: var(--grain-base);
   background-image:
@@ -237,8 +220,7 @@ button:focus-visible {
   background-blend-mode: normal, overlay;
 }
 
-.portfolio-section.panel,
-.about-section {
+.portfolio-section.panel {
   --grain-base: var(--panel);
 }
 
@@ -262,54 +244,33 @@ button:focus-visible {
   margin-left: 0;
 }
 
-.section-divider-line {
-  height: 1px;
-  background: var(--line);
-}
-
-.hero-primary-link,
-.hero-secondary-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  border-radius: var(--radius);
-  padding: 0.75rem 1.25rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.hero-primary-link {
-  background: var(--button-bg);
-  border: 1px solid var(--button-bg);
-  color: var(--paper) !important;
-}
-
-.hero-primary-link:hover {
-  background: var(--highlight);
-  border-color: var(--highlight);
-}
-
-.hero-secondary-link {
-  border: 1px solid #787479;
-  color: var(--ink) !important;
-}
-
-.hero-secondary-link:hover {
-  border-color: var(--accent);
-  color: var(--accent) !important;
-}
-
 .hero-section {
   padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.intro-title {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.intro-title h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 9vw, 7rem);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+
+.intro-title p {
+  margin-top: 0.75rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(1rem, 2.4vw, 1.75rem);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 400px 1fr;
   gap: 4rem;
-  align-items: center;
+  align-items: start;
 }
 
 .profile-container {
@@ -327,84 +288,25 @@ button:focus-visible {
   filter: grayscale(1) contrast(1.05);
 }
 
-.hero-copy {
-  max-width: 720px;
-}
-
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.25rem;
-  padding: 0.375rem 0.625rem;
-  color: var(--paper);
-  background: var(--ink);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.hero-eyebrow::before {
-  content: '';
-  width: 0.5rem;
-  height: 0.5rem;
-  background: var(--paper);
-  border-radius: 50%;
-}
-
-.hero-copy h1 {
-  max-width: 720px;
-  margin: 0 0 1.25rem;
-  font-size: clamp(3rem, 5.2vw, 5.25rem);
-  line-height: 1.04;
-  font-weight: 600;
-  letter-spacing: -0.055em;
-}
-
-.hero-credentials {
-  max-width: 36rem;
-  margin-bottom: 1rem;
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  color: var(--muted);
-  font-weight: 400;
-  text-wrap: balance;
-}
-
-.hero-credentials strong {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.hero-lede {
-  max-width: 620px;
-  margin-bottom: 1.5rem;
-  color: var(--muted);
+.intro-copy {
+  max-width: 40rem;
   font-size: clamp(1.0625rem, 1.5vw, 1.2rem);
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
-.hero-actions {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+.intro-copy p {
   margin-bottom: 1.25rem;
 }
 
-.hero-connect {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+.intro-copy p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.hero-connect > span {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.intro-copy p a:hover {
+  color: var(--highlight);
+  text-decoration-thickness: 2px;
 }
 
 .contact-links {
@@ -428,103 +330,9 @@ button:focus-visible {
   color: var(--accent);
 }
 
-.about-section {
-  padding: var(--section-space) 6rem;
-}
-
-.about-grid {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: clamp(3rem, 8vw, 7rem);
-  align-items: start;
-}
-
-.about-grid h2 {
-  font-size: clamp(2.25rem, 4vw, 3.5rem);
-  letter-spacing: -0.04em;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-.about-copy {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 760px;
-  gap: 1.25rem 2.5rem;
-  color: var(--muted);
-  line-height: 1.75;
-}
-
-.about-copy p {
-  margin: 0;
-}
-
-.about-copy .about-lead {
-  grid-column: 1 / -1;
-  max-width: 760px;
-  color: var(--ink);
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-  line-height: 1.45;
-  margin-bottom: 0.5rem;
-}
-
-.about-copy a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-.about-copy a:hover {
-  color: var(--highlight);
-  text-decoration-thickness: 2px;
-}
-
-.expertise-section {
-  max-width: 64rem;
-  margin-inline: auto;
-  padding: var(--section-space) 1.5rem;
-}
-
-.expertise-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  gap: 1.5rem 3rem;
-  margin-block: 2.5rem 2rem;
-}
-
-.expertise-list dt {
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.expertise-list dd,
 .music-intro {
   color: var(--muted);
   line-height: 1.65;
-}
-
-.expertise-section h3 {
-  margin-bottom: 1rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-
-.expertise-tools > div {
-  display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: 0.25rem 1rem;
-  padding-block: 0.875rem;
-  border-top: 1px solid var(--line);
-  line-height: 1.6;
-}
-
-.expertise-tools dt {
-  color: var(--accent-dark);
-  font: 500 0.875rem/1.8 'IBM Plex Mono', monospace;
 }
 
 .featured-grid {
@@ -674,6 +482,11 @@ details[open] > .archive-toggle svg {
 
 #activities .portfolio-grid {
   margin-top: 2.5rem;
+}
+
+#music .portfolio-grid {
+  max-width: 56rem;
+  margin-inline: auto;
 }
 
 .portfolio-grid {
@@ -984,11 +797,6 @@ a[href^="#"] {
   scrollbar-color: var(--line) var(--paper);
   scrollbar-width: thin;
 }
-/* Section Dividers */
-.section-divider {
-  padding: 0 6rem;
-}
-
 @media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: 320px 1fr;
@@ -998,20 +806,6 @@ a[href^="#"] {
   .profile-container {
     width: 320px;
   }
-  
-  .section-divider {
-    padding: 0 3rem;
-  }
-
-  .about-section {
-    padding-left: 3rem;
-    padding-right: 3rem;
-  }
-
-  .about-grid {
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: 3rem;
-  }
 }
 
 @media (max-width: 768px) {
@@ -1019,67 +813,18 @@ a[href^="#"] {
     grid-template-columns: 1fr;
     gap: 1.25rem;
     justify-items: center;
-    text-align: center;
   }
 
   .hero-section {
     padding-block: 1.5rem 2rem;
   }
 
-  .hero-eyebrow,
-  .hero-copy h1,
-  .hero-actions {
-    margin-bottom: 0.875rem;
-  }
-
-  .hero-copy {
-    justify-items: center;
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(2.55rem, 12vw, 4rem);
-  }
-
-  .hero-actions,
-  .hero-connect,
-  .contact-links {
-    justify-content: center;
+  .intro-title {
+    text-align: center;
   }
   
   .profile-container {
     width: min(260px, 54vw);
-  }
-  
-  .section-divider {
-    padding: 0 1.5rem;
-  }
-
-  .about-section {
-    padding-inline: 1.5rem;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .about-copy {
-    grid-template-columns: 1fr;
-  }
-
-  .about-copy .about-lead {
-    grid-column: auto;
-  }
-
-  .expertise-tools > div {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-connect {
-    flex-direction: column;
-    gap: 0.75rem;
   }
 }
 /* Mobile Typography and Spacing */

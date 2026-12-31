@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { ChevronDown } from 'lucide-react'
 import { recognition } from '@/data/recognition'
 import CityBanner from '@/components/CityBanner'
-import ContactLinks, { email, github, linkedIn } from '@/components/ContactLinks'
+import ContactLinks, { github, linkedIn } from '@/components/ContactLinks'
 import { FeaturedProjects, ProjectArchive } from '@/components/ProjectsGrid'
 import ActivitiesGrid from '@/components/ActivitiesGrid'
 import MusicGrid from '@/components/MusicGrid'
@@ -14,7 +14,7 @@ const preview = {
   url: `${site}social-preview.jpg`,
   width: 1200,
   height: 630,
-  alt: 'Collin Schupman - Multidisciplinary Engineer',
+  alt: 'Collin Schupman - Video Games & Audio',
 }
 
 export const metadata: Metadata = {
@@ -64,13 +64,6 @@ const pressItems: PressItem[] = [
     source: 'Nintendo Life · Game review',
     featured: true,
     href: recognition.modernWarfare4.href,
-  },
-  {
-    title: 'July’s Movers and Shakers: Joining Riot Games',
-    year: '2026',
-    source: 'PocketGamer.biz · Industry news',
-    featured: true,
-    href: 'https://www.pocketgamer.biz/july-2026s-movers-and-shakers/',
   },
   {
     title: 'Modern Warfare 4: Sound design and proximity chat',
@@ -171,13 +164,6 @@ const pressItems: PressItem[] = [
     href: recognition.arcade.href,
   },
   {
-    title: 'Meet the Teenage Girls Changing Creative Engineering',
-    year: '2016',
-    source: 'Gray Area · Education feature',
-    featured: true,
-    href: 'https://grayareaorg.medium.com/meet-the-teenage-girls-changing-creative-engineering-5e81e68ab2ed',
-  },
-  {
     title: 'Output Movement: Rhythmic modulation and effects',
     year: '2016',
     source: 'MusicRadar · Plugin review',
@@ -222,34 +208,29 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       {/* Hero Section */}
       <section className="hero-section">
-        <div className="hero-grid mx-auto px-6" style={{ maxWidth: '1280px' }}>
-          <div className="profile-container">
-            <div className="relative overflow-hidden flex-shrink-0 profile-image">
-              <Image
-                src="/profile-portrait.webp"
-                alt="Collin Schupman"
-                width={900}
-                height={900}
-                preload
-                className="w-full h-full object-cover"
-              />
+        <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
+          <header className="intro-title">
+            <h1>Collin Schupman</h1>
+            <p>video games, audio</p>
+          </header>
+          <div className="hero-grid">
+            <div className="profile-container">
+              <div className="relative overflow-hidden flex-shrink-0 profile-image">
+                <Image
+                  src="/profile-portrait.webp"
+                  alt="Collin Schupman"
+                  width={900}
+                  height={900}
+                  preload
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
-          </div>
-          <div className="hero-copy">
-            <p className="hero-eyebrow">Collin Schupman</p>
-            <h1>Multidisciplinary Engineer</h1>
-            <p className="hero-credentials">
-              Software engineer at <strong>Riot Games</strong>. Previously at <strong>High Moon Studios</strong>, <strong>Output</strong>, and <strong>Future Cities Lab</strong>.
-            </p>
-            <p className="hero-lede">
-              I build games, creative tools, and interactive experiences. I’m happiest when I have the freedom to explore ideas, take ownership of interesting problems, and collaborate with others to make things people genuinely love.
-            </p>
-            <div className="hero-actions">
-              <a href="#projects" className="hero-primary-link">Explore work</a>
-              <a href={email} className="hero-secondary-link">Get in touch</a>
-            </div>
-            <div className="hero-connect">
-              <span>Connect</span>
+            <div className="intro-copy">
+              <p>I build games and the technology behind them. I specialize in real-time audio, systems programming, and tools for creative people.</p>
+              <p>
+                I’ve helped build interactive public art at <a href="https://futurecitieslab.com/" target="_blank" rel="noopener noreferrer">Future Cities Lab</a>, software instruments, effects, and DAWs at <a href="https://output.com/" target="_blank" rel="noopener noreferrer">Output</a>, and audio technology for Call of Duty at <a href="https://www.highmoon.com/" target="_blank" rel="noopener noreferrer">High Moon Studios</a>. Today, I work across disciplines on an unannounced game at <a href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer">Riot Games</a>.
+              </p>
               <ContactLinks />
             </div>
           </div>
@@ -258,102 +239,11 @@ export default function Home() {
 
       <section id="projects" className="portfolio-section panel">
         <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
-          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Featured work</h2>
+          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Work</h2>
           <FeaturedProjects />
-        </div>
-      </section>
-
-      <CityBanner />
-
-      <section id="about" className="about-section">
-        <div className="about-grid">
-          <h2 className="page-heading">About me</h2>
-          <div className="about-copy">
-            <p className="about-lead">
-              At <a href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer">Riot Games</a>, I work across disciplines on an unannounced game.
-            </p>
-            <p>
-              I’ve always been drawn to the intersection of creativity and technology, both as an engineer and as an artist.
-            </p>
-            <p>
-              I started in game audio at Gas Powered Games, then built iOS apps at <a href="https://www.yeti.co/" target="_blank" rel="noopener noreferrer">Yeti</a> and programmed public art at <a href="https://futurecitieslab.com/" target="_blank" rel="noopener noreferrer">Future Cities Lab</a>. At <a href="https://output.com/" target="_blank" rel="noopener noreferrer">Output</a>, our team rethought how we built plugin interfaces and delivered sounds to musicians. We paired a web interface with a native audio engine and brought new sounds straight into Arcade every month.
-            </p>
-            <p>
-              At <a href="https://www.highmoon.com/" target="_blank" rel="noopener noreferrer">High Moon Studios</a>, I returned to games to build audio technology for Call of Duty. I’ve built open-source tools like Ear Tuner on my own, worked on small startup teams, and shipped AAA games with large teams.
-            </p>
-            <p>
-              I earned a bachelor’s degree in <a href="https://dxarts.washington.edu/" target="_blank" rel="noopener noreferrer">Digital Arts and Experimental Media</a> from the University of Washington, with a focus on digital sound synthesis and mechatronics.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="expertise" className="expertise-section">
-        <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Technical expertise</h2>
-        <dl className="expertise-list">
-          <div>
-            <dt>Real-time systems</dt>
-            <dd>Low-latency processing, multithreading, memory management, profiling, and SIMD optimization.</dd>
-          </div>
-          <div>
-            <dt>Game development</dt>
-            <dd>Console and PC development, engine technology, asset pipelines, developer tools, content creation, and scripting.</dd>
-          </div>
-          <div>
-            <dt>Audio programming &amp; DSP</dt>
-            <dd>Audio engines, signal processing, synthesis, codecs, and music production software.</dd>
-          </div>
-          <div>
-            <dt>Embedded systems &amp; hardware</dt>
-            <dd>Embedded software, microcontrollers, mechatronics, and interactive installations.</dd>
-          </div>
-        </dl>
-        <h3>Languages &amp; technologies</h3>
-        <dl className="expertise-tools">
-          <div>
-            <dt>Languages</dt>
-            <dd>C++ · C · C# · Python · AngelScript · Lua · JavaScript · TypeScript · SQL</dd>
-          </div>
-          <div>
-            <dt>Engines &amp; middleware</dt>
-            <dd>Unreal Engine · Wwise · Custom game and audio engines</dd>
-          </div>
-          <div>
-            <dt>Systems &amp; performance</dt>
-            <dd>Multithreading · SIMD (NEON, AVX2) · Memory management · Profiling · Real-time processing</dd>
-          </div>
-          <div>
-            <dt>Audio</dt>
-            <dd>JUCE · VST3 · AAX · Audio Units · Audio codecs</dd>
-          </div>
-          <div>
-            <dt>Tools &amp; infrastructure</dt>
-            <dd>Developer tools · Asset pipelines · Build systems · CI/CD · Web services · Databases</dd>
-          </div>
-          <div>
-            <dt>Platforms</dt>
-            <dd>Nintendo Switch 2 · Xbox Series X|S · PlayStation 5 · Steam Deck · Steam Frame · Steam Machine · Windows · macOS · Linux · iOS</dd>
-          </div>
-          <div>
-            <dt>Hardware</dt>
-            <dd>Microcontrollers · Arduino · Teensy · Raspberry Pi · Embedded C/C++</dd>
-          </div>
-        </dl>
-      </section>
-
-      <CityBanner name="ride-banner" />
-
-      <section id="archive" className="portfolio-section panel">
-        <div className="mx-auto px-6" style={{ maxWidth: '1280px' }}>
-          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Project archive</h2>
           <ProjectArchive />
         </div>
       </section>
-
-      {/* Section Divider */}
-      <div className="mx-auto section-divider" style={{ maxWidth: '1280px' }}>
-        <div className="section-divider-line"></div>
-      </div>
 
       {/* Activities Section */}
       <section id="activities" className="portfolio-section">
@@ -362,8 +252,6 @@ export default function Home() {
           <ActivitiesGrid />
         </div>
       </section>
-
-      <CityBanner name="orbit-banner" />
 
       {/* Music Section */}
       <section id="music" className="portfolio-section panel">
@@ -392,6 +280,11 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="wip" className="portfolio-section panel">
+        <h2 className="section-heading text-3xl font-bold text-center tracking-tight">One more thing</h2>
+        <p className="mt-6 mb-10 text-center">A glimpse of a personal game in progress.</p>
+        <CityBanner name="ride-blue" />
+      </section>
     </div>
   )
 }

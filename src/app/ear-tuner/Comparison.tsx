@@ -208,7 +208,7 @@ export default function Comparison({ engineering = false }: { engineering?: bool
               <div><dt>Contrast change</dt><dd>{current.contrast} dB</dd></div>
             </dl>
           </>
-        ) : 'A simulated scene, with and without Quiet Sounds on Strong. Switch during playback; both versions are loudness-matched. Turn Ear Tuner off for this comparison.'}
+        ) : 'A simulated scene rendered with an earlier research build, with and without Quiet Sounds on Strong. This is not a recording of the released apps or the current engine. Both versions are loudness-matched. Turn Ear Tuner off for this comparison.'}
       </figcaption>
     </figure>
   )
