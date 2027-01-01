@@ -85,6 +85,10 @@
   border-radius: 50%;
 }
 .hero { padding-block: var(--space); }
+.product { display: grid; align-items: center; grid-template-columns: 1.1fr 1fr; gap: 3rem; }
+.product figure { width: min(100%, 24rem); justify-self: center; }
+.product figure a { display: block; cursor: zoom-in; }
+.product img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 .hero .actions { margin-top: 1.9rem; }
 .study, .data {
   display: grid;
@@ -183,7 +187,9 @@
 }
 
 .study, .data, .next { border-top: 1px solid var(--rule); }
-.next h2 + p { margin-top: 0.85rem; }
+.roadmap { border-top: 1px solid var(--rule); padding-block: var(--space); }
+.stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem; margin-top: 2rem; }
+.stages p, .stages a.link { margin-top: 0.85rem; }
 .next { padding-block: var(--space); }
 .next h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); }
 .next a { flex-shrink: 0; }
@@ -203,16 +209,29 @@
 .flow svg { color: var(--paper); margin-right: 1.15rem; }
 .flow li:last-child svg { display: none; }
 .flow + .study { border-top: 0; }
-.story p:not(.label), .story > a, .story details, .instrument h3 + p { margin-top: 1.05rem; }
+.story p:not(.label), .story > a, .instrument h3 + p { margin-top: 1.05rem; }
 .story h2 { font-size: clamp(2rem, 3.3vw, 2.8rem); }
-.story details { font-size: 0.94rem; }
-.story summary { color: var(--accent-dark); font-weight: 650; cursor: pointer; }
+.study details { font-size: 0.94rem; margin-top: 1.05rem; }
+.study summary { color: var(--accent-dark); font-weight: 650; cursor: pointer; }
+.instrument details p { margin-top: 0.75rem; }
+.lanes { display: grid; gap: 0.6rem; margin-top: 1.2rem; font: 500 clamp(0.68rem, 3.3cqw, 0.92rem) var(--mono); }
+.lanes div { display: grid; grid-template-columns: 4em repeat(8, 1fr); align-items: center; }
+.lanes span { text-align: center; padding-block: 0.6rem; border-block: 1px solid; background: var(--paper); }
+.lanes span:nth-of-type(n+5) { background: var(--surface); }
+.lanes span:first-of-type { border-left: 1px solid; }
+.lanes span:last-of-type { border-right: 1px solid; }
+.lanes div:first-child span:nth-of-type(4) { border-right: 1px solid; margin-right: 2px; }
+.lanes div:first-child span:nth-of-type(5) { border-left: 1px solid; margin-left: 2px; }
 .instrument {
   padding: clamp(1.25rem, 3vw, 2.35rem);
   background: var(--panel);
   border: 1px solid var(--rule);
 }
 .instrument h3 { font-size: 1.2rem; letter-spacing: -0.025em; }
+.instrument p + h3, .story > .instrument { margin-top: 1.5rem; }
+.threadPath { margin-top: 1rem; padding: 0; list-style: none; }
+.threadPath li { border-top: 1px solid var(--rule); padding-block: 0.65rem; }
+.threadPath strong { display: block; color: var(--accent-dark); }
 .options { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 1fr; margin-top: 1rem; }
 .options + .options { margin-top: 0.5rem; }
 .options button { min-height: 40px; font-size: 0.86rem; }
@@ -234,6 +253,9 @@
 .table th { font-weight: 600; }
 .table th:first-child { text-align: left; }
 .table td { font-family: var(--mono); }
+.platforms :is(th, td) { text-align: left; vertical-align: top; padding-inline-end: 0.75rem; }
+.platforms :is(th, td):last-child { padding-inline-end: 0; }
+.platforms td { font-family: inherit; overflow-wrap: anywhere; }
 .table small { display: block; font: 0.72rem/1.5 var(--mono); color: var(--muted); }
 .files > a {
   display: flex;
@@ -275,6 +297,7 @@
   .flow svg { margin-right: 0.8rem; }
 }
 @media (max-width: 880px) {
+  .product, .stages { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .wrap { max-width: 650px; }
   .study, .data { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
   .hero h1 { font-size: clamp(3rem, 11vw, 4.5rem); }

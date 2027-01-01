@@ -9,7 +9,7 @@ import VideoPreview, { type VideoPreviewProps } from './VideoPreview'
 const filters = ['All', 'Games', 'Creative Tools', 'Embedded & Interactive'] as const
 type Filter = typeof filters[number]
 type Project = PortfolioCardProps & {
-  category: Exclude<Filter, 'All'> | 'Independent'
+  category: Exclude<Filter, 'All'> | 'Open Source'
   video?: VideoPreviewProps
 }
 
@@ -17,11 +17,11 @@ const featuredProjects: Project[] = [
   {
     title: 'Ear Tuner',
     year: '2026',
-    story: 'Players can boost bass in one ear and higher frequencies in the other.',
-    description: 'Building an open-source C++ audio engine that uses SIMD to compress four frequency bands in parallel.',
+    story: 'Open-source headphone tuning for games. Adjust both ears together or tune each one separately.',
+    description: 'Bring out bass, voices, treble, or quiet sounds. The same C++ engine powers the Decky plugin and experimental apps for macOS, Windows, and Linux.',
     detailsLink: { label: 'Read the engineering notes', href: '/ear-tuner/engineering' },
-    tags: ['Independent', 'Cross-platform', 'Accessibility', 'C++', 'DSP'],
-    category: 'Independent',
+    tags: ['Open Source', 'Decky', 'Accessibility', 'C++', 'DSP'],
+    category: 'Open Source',
     image: '/ear-tuner/cover.svg',
     link: '/ear-tuner',
   },

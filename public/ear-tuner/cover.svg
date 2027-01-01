@@ -1,15 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 800" width="800" height="800">
-  <title>Ear Tuner — separate left and right equalizers, from bass to treble</title>
+  <title>Ear Tuner — open-source headphone tuning for each ear</title>
   <defs>
-    <g id="ear" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M271 374a92 92 0 0 0-184 0c0 64 51 80 65 132a54 54 0 0 0 106-14"/>
-      <path d="M133 374a46 46 0 0 1 92 0v14a32 32 0 1 0 0 64"/>
+    <g id="grooves" fill="none" stroke="#171713" stroke-width="12">
+      <circle r="108" fill="#171713"/>
+      <circle r="132"/>
+      <circle r="156"/>
+      <circle r="180"/>
+      <circle r="204"/>
+      <circle r="228"/>
+      <circle r="252"/>
+      <circle r="276"/>
+      <circle r="300"/>
     </g>
+    <g id="ear" fill="none" stroke="#ffda36" stroke-width="16" stroke-linecap="round">
+      <path d="M52-27a52 52 0 0 0-104 0c0 36 29 45 37 74a30 30 0 0 0 59-8"/>
+      <path d="M-24-27a24 24 0 0 1 48 0v12a18 18 0 1 0 0 36"/>
+    </g>
+    <clipPath id="left"><path d="M-130 300h444v620h-444z"/></clipPath>
+    <clipPath id="right"><path d="M486 200h444v620h-444z"/></clipPath>
   </defs>
 
-  <path fill="#eeece6" d="M0 0h800v800H0z"/>
+  <path fill="#ffda36" d="M0 0h800v800H0z"/>
 
-  <g fill="#161616" aria-label="Ear Tuner" transform="translate(180 86) scale(.8)">
+  <g fill="#171713" aria-label="Ear Tuner" transform="translate(42 40) scale(1.3)">
     <path d="M0 0h65v16H19v20h41v16H19v22h47v16H0Z"/>
     <path fill-rule="evenodd" d="M75 71c0-14 11-21 31-22l13-1v-3c0-7-4-10-12-10-7 0-11 3-12 8H78c1-14 12-22 30-22 19 0 29 8 29 25v44h-17v-8c-5 7-12 10-22 10-14 0-23-8-23-21Zm44-11-11 1c-10 1-15 3-15 9 0 5 4 8 11 8 9 0 15-6 15-13Z"/>
     <path id="r" d="M149 23h18v12c4-10 11-14 23-13v18c-15-2-23 4-23 18v32h-18Z"/>
@@ -19,20 +32,13 @@
     <path fill-rule="evenodd" d="M499 61h-47c1 11 7 17 17 17 7 0 11-3 13-8h17c-3 14-15 22-31 22-21 0-34-14-34-35 0-22 13-36 33-36 21 0 34 15 32 40Zm-47-12h29c-1-9-6-14-14-14s-13 5-15 14Z"/>
     <use xlink:href="#r" x="360"/>
   </g>
-  <path d="M358 207h84" stroke="#c65f32" stroke-width="8" stroke-linecap="round"/>
-
-  <g color="#c65f32">
-    <use xlink:href="#ear" transform="translate(32 87) scale(.57)"/>
-    <path d="M280 405v-48M320 405v-60M360 405v-88M400 405v-116M440 405v-132M480 405v-120M520 405v-92M560 405v-66M600 405v-46M640 405v-34M680 405v-30M720 405v-36"
-      stroke="currentColor" stroke-width="24" stroke-linecap="round"/>
-  </g>
-  <g color="#161616">
-    <use xlink:href="#ear" transform="translate(236 317) scale(-.57 .57)"/>
-    <path d="M280 635v-76M320 635v-62M360 635v-42M400 635v-30M440 635v-36M480 635v-54M520 635v-80M560 635v-112M600 635v-132M640 635v-122M680 635v-94M720 635v-70"
-      stroke="currentColor" stroke-width="24" stroke-linecap="round"/>
-  </g>
-  <g text-anchor="middle" font-family="monospace" font-size="34" font-weight="500" fill="#161616">
-    <text x="136" y="439" letter-spacing="4" fill="#994521">LEFT</text>
-    <text x="136" y="669" letter-spacing="4">RIGHT</text>
+  <g id="stereo" fill="#171713">
+    <g clip-path="url(#left)"><use xlink:href="#grooves" x="180" y="610"/></g>
+    <g clip-path="url(#right)"><use xlink:href="#grooves" x="620" y="510"/></g>
+    <use xlink:href="#ear" x="180" y="610"/>
+    <use xlink:href="#ear" transform="translate(620 510) scale(-1 1)"/>
+    <path stroke="#171713" stroke-width="10" d="M340 340v540M380 307v540M420 273v540M460 240v540"/>
+    <path d="M324 580h32v52h-32zM364 427h32v52h-32zM404 505h32v52h-32zM444 365h32v52h-32z"/>
+    <path stroke="#ffda36" stroke-width="6" d="M324 606h32M364 453h32M404 531h32M444 391h32"/>
   </g>
 </svg>
