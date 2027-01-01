@@ -30,8 +30,9 @@ export default function EarTuner() {
             of which game or platform they choose.
           </p>
           <p className={s.lead}>
-            Choose how much to emphasize bass, speech frequencies, or treble.
-            Use Quiet Sounds to bring out softer details across the whole mix.
+            If dialogue is harder to hear on your left, try Voices at Weak strength on that side
+            and leave the right ear on None. You can also emphasize bass or treble, or choose
+            Quiet Sounds to bring out softer details across the mix.
           </p>
           <div className={s.actions}>
             <a className={s.primary} href={`${decky}#install-in-decky`}>Try it on Decky <ArrowUpRight size={18} aria-hidden /></a>

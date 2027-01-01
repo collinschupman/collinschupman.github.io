@@ -58,6 +58,21 @@ export default function Engineering() {
           <p>With a single compressor, a loud bass note can reduce the boost for the entire mix.
             With separate compressors, the low band can back off while quieter sounds in the
             higher bands still get a boost.</p>
+          <h3>What changes from Weak to Strong?</h3>
+          <p>With the <a href={`${source}/src/native/core/ear_tuner/focus_types.h#L21`}>default Voices preset</a>,
+            Strong gives quiet sounds more of a lift than loud ones. In the 1–4 kHz band,
+            here’s how much gain the compressor applies once the envelope settles:</p>
+          <table className={s.table} aria-label="Steady-state gain in the 1–4 kHz band with Voices">
+            <thead>
+              <tr><th scope="col">Band envelope</th><th scope="col">Weak</th><th scope="col">Strong</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">−40 dBFS</th><td>+3 dB</td><td>+10.5 dB</td></tr>
+              <tr><th scope="row">−6 dBFS</th><td>0 dB</td><td>+3 dB</td></tr>
+            </tbody>
+          </table>
+          <p className={s.note}>These gains apply to one band before the engine recombines the mix.
+            They aren’t changes in overall headphone volume.</p>
         </div>
       </section>
 
