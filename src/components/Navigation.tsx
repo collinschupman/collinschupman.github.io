@@ -5,10 +5,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 
-export default function Navigation({ showBlog, showResume }: { showBlog: boolean; showResume: boolean }) {
+export default function Navigation({ showBlog, resumeUrl }: { showBlog: boolean; resumeUrl?: string }) {
   const links = [
     { href: '/#projects', label: 'Work' },
-    ...(showResume ? [{ href: '/#resume', label: 'Résumé' }] : []),
     { href: '/#activities', label: 'Speaking & writing' },
     { href: '/#music', label: 'Music' },
     { href: '/#press', label: 'Press' },
@@ -52,6 +51,11 @@ export default function Navigation({ showBlog, showResume }: { showBlog: boolean
           </SectionLink>
         ))}
         {showBlog && <Link href="/blog" onClick={() => setIsMenuOpen(false)}>Blog</Link>}
+        {resumeUrl && (
+          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)}>
+            Résumé
+          </a>
+        )}
       </div>
     </nav>
   )

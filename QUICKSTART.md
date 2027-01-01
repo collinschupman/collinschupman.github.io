@@ -84,7 +84,7 @@ The City, Ride, and Orbit banners each use three files in `public/`: `<name>-ban
 
 The display crops to 15:4 on desktop and 20:9 on mobile. Automatic playback waits until at least 20% of a banner has been visible for half a second. Check both crops and the static poster when replacing media.
 
-Place your public résumé at `public/resume.pdf`. The next build adds a Résumé section after Work and a navigation link. Replace the PDF to update it, or remove it to hide both on the next build.
+Place your public résumé at `public/resume.pdf`. The Résumé navigation link opens the PDF in a new tab. Replace the PDF to update it, or remove it to hide the link on the next build.
 
 ### 6. Update Selected Press & Recognition
 In `src/app/page.tsx`, keep `pressItems` in reverse chronological order, with undated sources last (omit `year`). Set `featured: true` on a selection across disciplines. The remaining entries appear under **Show more coverage**.
