@@ -79,7 +79,7 @@ const projects: Project[] = [
   {
     title: 'Call of Duty: Black Ops 6',
     year: '2024',
-    description: 'Co-developed real-time monitoring for the game’s audio systems.',
+    description: 'Independently built the real-time monitoring tool for the game’s audio systems.',
     tags: ['C++', 'C#'],
     category: 'Games',
     image: '/bo6Square.webp',

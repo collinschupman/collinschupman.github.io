@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function Engineering() {
   return (
-    <Project engineering>
+    <Project page="engineering">
       <div className={s.intro}>
         <p className={s.label}>Engineering notes / C++ audio engine</p>
         <h1>Inside Ear Tuner</h1>

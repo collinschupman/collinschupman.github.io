@@ -53,7 +53,7 @@
   font-size: 0.91rem;
   font-weight: 600;
 }
-.header nav { gap: clamp(1rem, 3vw, 2.5rem); }
+.header nav { gap: clamp(1rem, 3vw, 2.5rem); flex-wrap: wrap; }
 .header a, .project .link, .project .primary {
   display: inline-flex;
   align-items: center;
@@ -310,10 +310,12 @@
   /* The portfolio's global mobile spacing targets all sections. */
   .project section { margin-top: 0 !important; padding-block: var(--space) !important; }
 }
-@media (max-width: 550px) {
+@media (max-width: 650px) {
   .header { min-height: 0; flex-direction: column; align-items: flex-start; padding: 1rem 0 1.35rem; }
-  .header nav { width: 100%; justify-content: space-between; }
+  .header nav { width: 100%; justify-content: space-between; gap: 1rem 0.6rem; }
   .header .back { color: var(--muted); font-size: 0.82rem; }
+}
+@media (max-width: 550px) {
   .project { --space: 2.8rem; }
   .hero { padding-top: 1.9rem; }
   .hero .label { margin-bottom: 0.65rem; }
@@ -321,6 +323,9 @@
   .actions { gap: 0.9rem; font-size: 0.92rem; }
   .project .primary { padding-inline: 1rem; }
   .instrument { padding: 1rem; }
+}
+@media (max-width: 390px) {
+  .header nav { display: grid; grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.project) { scroll-behavior: auto; }

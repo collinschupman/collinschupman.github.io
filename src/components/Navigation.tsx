@@ -5,14 +5,14 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 
-const links = [
-  { href: '/#projects', label: 'Work' },
-  { href: '/#activities', label: 'Speaking & writing' },
-  { href: '/#music', label: 'Music' },
-  { href: '/#press', label: 'Press' },
-]
-
-export default function Navigation({ showBlog }: { showBlog: boolean }) {
+export default function Navigation({ showBlog, showResume }: { showBlog: boolean; showResume: boolean }) {
+  const links = [
+    { href: '/#projects', label: 'Work' },
+    ...(showResume ? [{ href: '/#resume', label: 'Résumé' }] : []),
+    { href: '/#activities', label: 'Speaking & writing' },
+    { href: '/#music', label: 'Music' },
+    { href: '/#press', label: 'Press' },
+  ]
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   // Native anchors scroll again even if the URL already has the target hash.

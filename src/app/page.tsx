@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Download, FileText } from 'lucide-react'
+import { hasResume, resumeUrl } from '@/data/resume'
 import { recognition } from '@/data/recognition'
 import CityBanner from '@/components/CityBanner'
 import ContactLinks, { github, linkedIn } from '@/components/ContactLinks'
@@ -244,6 +245,20 @@ export default function Home() {
           <ProjectArchive />
         </div>
       </section>
+
+      {hasResume() && (
+        <section id="resume" className="portfolio-section panel">
+          <h2 className="section-heading text-3xl font-bold text-center tracking-tight">Résumé</h2>
+          <div className="contact-links mt-6 justify-center">
+            <a href={resumeUrl} target="_blank" rel="noopener noreferrer">
+              <FileText size={20} aria-hidden /> View résumé (PDF)
+            </a>
+            <a href={resumeUrl} download="Collin-Schupman-Resume.pdf">
+              <Download size={20} aria-hidden /> Download PDF
+            </a>
+          </div>
+        </section>
+      )}
 
       {/* Activities Section */}
       <section id="activities" className="portfolio-section">

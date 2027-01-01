@@ -12,9 +12,9 @@ export const preview = {
   alt: 'Ear Tuner by Collin Schupman — adjust headphone audio for each ear.',
 }
 
-export default function Project({ children, engineering = false }: {
+export default function Project({ children, page = 'overview' }: {
   children: ReactNode
-  engineering?: boolean
+  page?: 'overview' | 'engineering' | 'research'
 }) {
   return (
     <div className={s.project}>
@@ -24,8 +24,9 @@ export default function Project({ children, engineering = false }: {
             <ArrowLeft size={16} aria-hidden /> Collin Schupman
           </Link>
           <nav aria-label="Ear Tuner">
-            <Link href="/ear-tuner" aria-current={!engineering ? 'page' : undefined}>Ear Tuner</Link>
-            <Link href="/ear-tuner/engineering" aria-current={engineering ? 'page' : undefined}>Engineering</Link>
+            <Link href="/ear-tuner" aria-current={page === 'overview' ? 'page' : undefined}>Ear Tuner</Link>
+            <Link href="/ear-tuner/engineering" aria-current={page === 'engineering' ? 'page' : undefined}>Engineering</Link>
+            <Link href="/ear-tuner/research" aria-current={page === 'research' ? 'page' : undefined}>Research</Link>
             <a href={repository}>GitHub <ArrowUpRight size={15} aria-hidden /></a>
           </nav>
         </header>

@@ -3,6 +3,7 @@ import './globals.css'
 import Footer from '@/components/Footer'
 import Navigation from '@/components/Navigation'
 import { blogPosts } from '@/data/blogPosts'
+import { hasResume } from '@/data/resume'
 
 const title = 'Collin Schupman - Video Games & Audio'
 const description = 'Collin Schupman builds games and real-time audio systems. Explore his work on Call of Duty, Ear Tuner, Output Arcade, and interactive public art.'
@@ -27,7 +28,7 @@ export default function RootLayout({
       {/* Extensions such as Grammarly add attributes to body before hydration */}
       <body className="flex flex-col min-h-screen" suppressHydrationWarning>
         <a className="skip-link" href="#main">Skip to content</a>
-        <Navigation showBlog={blogPosts.length > 0} />
+        <Navigation showBlog={blogPosts.length > 0} showResume={hasResume()} />
         <main id="main" tabIndex={-1} className="flex-grow">
           {children}
         </main>
