@@ -36,22 +36,36 @@ export default function Research() {
           <p>The Voices preset boosts frequencies shared by speech, music, and effects.
             A small neural network trained in Python and run in C++ listens for speech
             in the playback mix. It needs no microphone and doesn’t try to separate the voice.</p>
-          <p>Waiting for several positive detections cut false triggers, but it also delayed the boost.
-            The next test is whether the first syllable gets through before the listener misses it.</p>
+          <p>Waiting for several positive detections cut false triggers but delayed the boost.
+            I trained an eight-unit recurrent network (GRU) to remember how the sound changes
+            from one 20 ms frame to the next. It kept Voices active through more speech
+            without switching on more often during music and effects.</p>
+          <p>Both detectors still took about 200 ms to activate on the repeat mix.
+            That’s time spent gathering evidence, not a delay added to playback.
+            Next I’ll test shorter frames and train the network to give more weight to the
+            beginning of a word.</p>
+          <a className={s.link} href="https://github.com/collinschupman/ear-tuner/blob/feature/voices-detection/docs/RESEARCH.md#embedded-speech-detection">Methods and C++ benchmarks</a>
         </div>
         <div className={s.instrument}>
-          <h3>From detection to activation</h3>
+          <h3>How much speech did Voices cover?</h3>
           <p>The test mixed <a href="https://www.openslr.org/12/">LibriSpeech</a> readings
             from 18 held-out speakers with synthesized game music and effects.</p>
-          <table className={s.table} aria-label="Speech detection and activation results">
-            <thead><tr><th scope="col">Stage</th><th scope="col">Onset delay</th><th scope="col">False starts/min</th></tr></thead>
+          <table className={s.table} aria-label="Speech coverage and false activations">
+            <thead><tr><th scope="col">Detector</th><th scope="col">Coverage</th><th scope="col">False starts/min</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Detector</th><td>60 ms</td><td>22.50</td></tr>
-              <tr><th scope="row">Voices control</th><td>210 ms</td><td>1.17</td></tr>
+              <tr><th scope="row">Lite</th><td>68.3%</td><td>1.61</td></tr>
+              <tr><th scope="row">GRU</th><td>81.8%</td><td>1.22</td></tr>
             </tbody>
           </table>
-          <p className={s.note}>Median delay across speakers for detected utterances, not playback latency.
-            False starts were measured without speech. The control missed 5 of 131 utterances.</p>
+          <p className={s.note}>Repeat mix, 130 utterances. Coverage counts speech frames with Voices active,
+            not words understood. False starts were measured without speech. GRU results average three training runs.</p>
+          <h3>What did it cost in C++?</h3>
+          <p>On an Apple M1 Pro, the 537-parameter GRU detector averaged 2.38 µs of work
+            per 20 ms of audio. It used 2,396 bytes for weights and stream state,
+            26% less than Lite, at about 7% more processing time.</p>
+          <p className={s.note}>One of 12.96 million simulated GRU callbacks exceeded 1 ms.
+            None did in a follow-up replay. The cause is unknown, and timing on embedded
+            hardware remains untested.</p>
         </div>
       </section>
 
