@@ -54,12 +54,13 @@ export default function EarTuner() {
         <div className={s.story}>
           <p className={s.label}>Listening demo</p>
           <h2>Hear the difference</h2>
-          <p>Turn off Ear Tuner if it’s already running. Pick an excerpt and press play,
-            then switch between Original and a focus mode without losing your place.</p>
-          <p>Try Voices on the second excerpt. Listen for what happens to the sounds
-            around the dialogue, too. Voices boosts a range of frequencies, not just speech.</p>
-          <p>Strength applies to both ears in this demo. The clips are matched for overall
-            loudness so you can hear which details stand out.</p>
+          <p>The right ear plays the film’s original right channel. Only the <strong>left channel</strong> changes
+            when you switch presets. Use stereo headphones at low volume and turn off Ear Tuner if it’s already running.</p>
+          <p>Press play, then tap <strong>A/B</strong> to switch between the original audio (A)
+            and your chosen preset (B) without restarting the scene.
+            Watch the left waveform change while the right stays the same.</p>
+          <p>Try the second scene to hear dialogue against louder effects. Voices boosts
+            speech frequencies across the mix, so other sounds can get louder too.</p>
         </div>
         <Comparison />
       </section>
