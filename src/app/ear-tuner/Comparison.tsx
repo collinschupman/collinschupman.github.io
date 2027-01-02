@@ -178,7 +178,10 @@ export default function Comparison() {
       if (!session) {
         const context = new AudioContext({ sampleRate: 44100 })
         const stereo = context.createChannelMerger(2)
-        stereo.connect(context.destination)
+        const output = context.createGain()
+        // Leave 1 dB of intersample headroom on both sides of the A/B comparison.
+        output.gain.value = 10 ** (-1 / 20)
+        stereo.connect(output).connect(context.destination)
         session = { context, stereo, request: new AbortController(), buffers: new Map(), channels: new Map(), start: 0 }
         player.current = session
       }
