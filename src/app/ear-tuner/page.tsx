@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Project, { preview, repository, site } from './Project'
+import Comparison from './Comparison'
 import s from './project.module.css'
 
 const title = 'Ear Tuner | Collin Schupman'
@@ -36,6 +37,7 @@ export default function EarTuner() {
           </p>
           <div className={s.actions}>
             <a className={s.primary} href={`${decky}#install-in-decky`}>Try it on Decky <ArrowUpRight size={18} aria-hidden /></a>
+            <a className={s.link} href="#listen">Hear the difference</a>
             <Link className={s.link} href="/ear-tuner/engineering">Inside the engine <ArrowRight size={18} aria-hidden /></Link>
           </div>
         </div>
@@ -47,6 +49,20 @@ export default function EarTuner() {
           <figcaption>Adjusting the left ear in SteamOS Quick Access.</figcaption>
         </figure>
       </div>
+
+      <section className={s.study} id="listen">
+        <div className={s.story}>
+          <p className={s.label}>Listening demo</p>
+          <h2>Hear the difference</h2>
+          <p>Turn off Ear Tuner if it’s already running. Pick an excerpt and press play,
+            then switch between Original and a focus mode without losing your place.</p>
+          <p>Try Voices on the second excerpt. Listen for what happens to the sounds
+            around the dialogue, too. Voices boosts a range of frequencies, not just speech.</p>
+          <p>Strength applies to both ears in this demo. The clips are matched for overall
+            loudness so you can hear which details stand out.</p>
+        </div>
+        <Comparison />
+      </section>
 
       <section className={s.roadmap} id="get">
         <h2>Project roadmap</h2>

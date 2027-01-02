@@ -78,6 +78,8 @@ Change:
 ### 5. Update Homepage Assets
 Use `public/` for optimized card images. Set `imageFit: 'contain'` for artwork that should not be cropped to a square. Keep descriptions to two lines at the narrowest card width.
 
+When replacing the portrait, update both `public/profile-portrait.webp` (900 × 900) and `public/profile-portrait-small.webp` (520 × 520 for screens up to 768px). Keep the font and grain preloads in `src/app/layout.tsx` in sync with `src/app/globals.css`. The Latin WOFF2 subsets include the math symbols and superscripts used in the engineering notes.
+
 The homepage uses `public/social-preview.jpg` for link previews, `src/app/favicon.ico` for browser tabs, and `src/app/apple-icon.png` (180 × 180) for Apple home screens. Ear Tuner and its engineering and research pages share `public/ear-tuner/social-preview.jpg`. Both previews are 1200 × 630. If the site moves, update the URLs in `src/app/page.tsx` and `src/app/ear-tuner/Project.tsx`.
 
 The City, Ride, and Orbit banners each use three files in `public/`: `<name>-banner.mp4` (1296 × 432), `<name>-banner-small.mp4` (960 × 320 for City, 1200 × 400 for Ride and Orbit), and `<name>-banner.webp` for initial loading and reduced motion. Keep each pair of videos in sync as silent 30 fps H.264 loops with fast start and a 3:1 frame. Compare file size and line detail before recompressing an existing loop.

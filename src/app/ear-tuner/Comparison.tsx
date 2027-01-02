@@ -5,13 +5,12 @@ import { Headphones, Play, Repeat2, Square } from 'lucide-react'
 import waveforms from './waveforms.json'
 import s from './project.module.css'
 
-// Five-second renders of the same two scenes, in spatial_lab.py demo order.
-const versions = [
-  { id: 'original', label: 'Original', gain: '0.00', error: '0.00', contrast: '0.000' },
-  { id: 'independent', label: 'Independent', gain: '+9.51', error: '4.08', contrast: '−0.095' },
-  { id: 'linked', label: '80% link', gain: '+8.57', error: '0.91', contrast: '+0.006' },
-  { id: 'bounded', label: '0.5 dB bound', gain: '+8.69', error: '0.86', contrast: '−0.041' },
-] as const
+const scenes = ['1:38–1:56', '4:40–4:58']
+const modes = ['Original', 'Voices', 'Quiet Sounds', 'Low Frequencies', 'High Frequencies']
+const strengths = ['Weak', 'Medium', 'Strong']
+const versions = ['original', ...['voices', 'quiet', 'low', 'high'].flatMap(mode =>
+  strengths.map(strength => `${mode}-${strength.toLowerCase()}`))]
+const peaksByTrack: Record<string, number[][]> = waveforms
 
 type Channel = { source: AudioBufferSourceNode, level: GainNode }
 type Player = {
@@ -22,8 +21,8 @@ type Player = {
   start: number
 }
 
-function Waveform({ id }: { id: keyof typeof waveforms }) {
-  return waveforms[id].map((peaks, index) => (
+function Waveform({ id }: { id: string }) {
+  return peaksByTrack[id].map((peaks, index) => (
     <div className={s.channel} key={index}>
       <span>{index === 0 ? 'L' : 'R'}</span>
       <svg viewBox="0 0 480 90" preserveAspectRatio="none">
@@ -38,16 +37,32 @@ function Waveform({ id }: { id: keyof typeof waveforms }) {
   ))
 }
 
-export default function Comparison({ engineering = false }: { engineering?: boolean }) {
-  const choices = engineering ? versions : versions.slice(0, 2)
+export default function Comparison() {
+  const [scene, setScene] = useState(0)
   const [selected, setSelected] = useState(0)
-  const [loop, setLoop] = useState(false)
+  const [strength, setStrength] = useState(2)
+  const [cycle, setCycle] = useState(false)
+  const [loop, setLoop] = useState(true)
   const [state, setState] = useState<'ready' | 'loading' | 'playing' | 'error'>('ready')
   const player = useRef<Player | null>(null)
   const cursor = useRef<HTMLDivElement>(null)
-  const current = choices[selected]
+  const track = selected === 0 ? 0 : 1 + (selected - 1) * strengths.length + strength
+  const current = `${scene + 1}-${versions[track]}`
   const playing = state === 'playing'
   const loading = state === 'loading'
+
+  useEffect(() => {
+    if (!playing || !cycle) return
+    const timer = setInterval(() => setSelected(i => (i + 1) % modes.length), 3000)
+    return () => clearInterval(timer)
+  }, [playing, cycle])
+
+  useEffect(() => {
+    const session = player.current
+    if (!session || !playing) return
+    const now = session.context.currentTime
+    session.channels.forEach(({ level }, i) => level.gain.setTargetAtTime(i === track ? 1 : 0, now, 0.006))
+  }, [track, playing])
 
   function closePlayer() {
     const session = player.current
@@ -97,8 +112,8 @@ export default function Comparison({ engineering = false }: { engineering?: bool
       const { context, request } = session
       await context.resume()
       if (!session.buffers.length) {
-        session.buffers = await Promise.all(choices.map(async ({ id }) => {
-          const response = await fetch(`/ear-tuner/${id}.flac`, { signal: request.signal })
+        session.buffers = await Promise.all(versions.map(async id => {
+          const response = await fetch(`/ear-tuner/steel/${scene + 1}-${id}.mp3`, { signal: request.signal })
           if (!response.ok) throw new Error(`${id}: HTTP ${response.status}`)
           return context.decodeAudioData(await response.arrayBuffer())
         }))
@@ -111,7 +126,7 @@ export default function Comparison({ engineering = false }: { engineering?: bool
         source.buffer = buffer
         source.loop = loop
         const level = context.createGain()
-        level.gain.value = index === selected ? 1 : 0
+        level.gain.value = index === track ? 1 : 0
         source.connect(level).connect(context.destination)
         return { source, level }
       })
@@ -151,13 +166,11 @@ export default function Comparison({ engineering = false }: { engineering?: bool
     setState('ready')
   }
 
-  function select(index: number) {
-    setSelected(index)
-    const session = player.current
-    if (session) {
-      const now = session.context.currentTime
-      session.channels.forEach(({ level }, i) => level.gain.setTargetAtTime(i === index ? 1 : 0, now, 0.006))
-    }
+  function changeScene(index: number) {
+    if (index === scene) return
+    closePlayer()
+    setState('ready')
+    setScene(index)
   }
 
   function toggleLoop() {
@@ -169,11 +182,15 @@ export default function Comparison({ engineering = false }: { engineering?: bool
     <figure className={s.comparison}>
       <div className={s.deck}>
         <div className={s.deckTop}>
-          <strong>Footsteps after impact</strong>
-          <span role="status">{loading ? 'Loading…' : '05 s / Stereo'}</span>
+          <strong>Tears of Steel</strong>
+          <span role="status">{loading ? 'Loading…' : '18 s / Stereo'}</span>
+        </div>
+        <div className={s.options} role="group" aria-label="Film excerpt">
+          {scenes.map((time, i) => <button type="button" key={time} aria-pressed={scene === i}
+            onClick={() => changeScene(i)}>{time}</button>)}
         </div>
         <div className={s.scope} aria-hidden>
-          <Waveform id={current.id} />
+          <Waveform id={current} />
           {playing && <div ref={cursor} className={s.cursor} />}
         </div>
         <div className={s.transport}>
@@ -181,34 +198,31 @@ export default function Comparison({ engineering = false }: { engineering?: bool
             aria-label={playing ? 'Stop comparison' : loading ? 'Cancel loading comparison' : 'Play comparison'}>
             {playing || loading ? <Square size={18} fill="currentColor" aria-hidden /> : <Play size={21} fill="currentColor" aria-hidden />}
           </button>
-          <div className={s.switches} role="group" aria-label="Audio version">
-            {choices.map(({ id, label }, index) => (
-              <button key={id} type="button" aria-pressed={selected === index} disabled={loading} onClick={() => select(index)}>
-                {!engineering && <span aria-hidden>{index === 0 ? 'A' : 'B'}</span>}
-                {!engineering && index === 1 ? 'Quiet Sounds' : label}
-              </button>
-            ))}
-          </div>
+          <label className={s.cycle}><input type="checkbox" checked={cycle}
+            onChange={e => setCycle(e.target.checked)} /> Cycle modes every 3 seconds</label>
           <button className={s.loop} type="button" aria-label="Loop comparison" aria-pressed={loop} disabled={loading} onClick={toggleLoop}>
             <Repeat2 size={21} aria-hidden />
           </button>
         </div>
+        <div className={s.switches} role="group" aria-label="Focus mode">
+          {modes.map((label, i) => (
+            <button key={label} type="button" aria-pressed={selected === i} disabled={loading}
+              onClick={() => { setCycle(false); setSelected(i) }}>{label}</button>
+          ))}
+        </div>
+        <div className={s.options} role="group" aria-label="Strength">
+          {strengths.map((label, i) => <button key={label} type="button" aria-pressed={strength === i}
+            disabled={loading} onClick={() => setStrength(i)}>{label}</button>)}
+        </div>
         {state === 'error' && <p role="alert">
-          Couldn’t play the comparison. Try again or <a href={`/ear-tuner/${current.id}.flac`}>open the selected FLAC</a>.
+          Couldn’t play the comparison. Try again or <a href={`/ear-tuner/steel/${current}.mp3`}>open the selected MP3</a>.
         </p>}
         <p className={s.safety}><Headphones size={16} aria-hidden /> Use stereo headphones. Start at low volume.</p>
       </div>
       <figcaption>
-        {engineering ? (
-          <>
-            <p>Switch during playback to compare loudness-matched renders. Measurements for {current.label} use 72 separate footsteps before loudness matching.</p>
-            <dl className={s.metrics} aria-live="polite">
-              <div><dt>Mean cue gain</dt><dd>{current.gain} dB</dd></div>
-              <div><dt>Stereo error, p95</dt><dd>{current.error} dB</dd></div>
-              <div><dt>Contrast change</dt><dd>{current.contrast} dB</dd></div>
-            </dl>
-          </>
-        ) : 'A simulated scene rendered with an earlier research build, with and without Quiet Sounds on Strong. This is not a recording of the released apps or the current engine. Both versions are loudness-matched. Turn Ear Tuner off for this comparison.'}
+        Audio from <a href="https://mango.blender.org/">Tears of Steel</a> © Blender Foundation
+        {' '}(<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).
+        Excerpts trimmed, faded and loudness matched. Processed versions use the Decky beta 2 engine.
       </figcaption>
     </figure>
   )

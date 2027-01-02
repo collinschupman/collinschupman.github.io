@@ -25,6 +25,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preload" href="/fonts/LibreFranklin-Variable-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/IBMPlexMono-Regular-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/print-grain.webp" as="image" />
+      </head>
       {/* Extensions such as Grammarly add attributes to body before hydration */}
       <body className="flex flex-col min-h-screen" suppressHydrationWarning>
         <a className="skip-link" href="#main">Skip to content</a>

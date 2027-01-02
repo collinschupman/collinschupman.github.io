@@ -216,14 +216,18 @@ export default function Home() {
           <div className="hero-grid">
             <div className="profile-container">
               <div className="relative overflow-hidden flex-shrink-0 profile-image">
-                <Image
-                  src="/profile-portrait.webp"
-                  alt="Collin Schupman"
-                  width={900}
-                  height={900}
-                  preload
-                  className="w-full h-full object-cover"
-                />
+                <picture>
+                  <source media="(max-width: 768px)" srcSet="/profile-portrait-small.webp" />
+                  <Image
+                    src="/profile-portrait.webp"
+                    alt="Collin Schupman"
+                    width={900}
+                    height={900}
+                    loading="eager"
+                    fetchPriority="high"
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
               </div>
             </div>
             <div className="intro-copy">
