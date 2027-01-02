@@ -126,8 +126,10 @@
 }
 .deckTop strong { font-size: clamp(1rem, 4cqw, 1.4rem); letter-spacing: -0.035em; line-height: 1.2; }
 .deckTop span { color: var(--muted); font-size: 0.7rem; }
+.earSettings { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 1rem; font-size: 0.85rem; }
+.earSettings strong { color: var(--accent-dark); }
 .scope {
-  margin: 1.55rem 0 1.6rem 1.35rem;
+  margin: 0.75rem 0 1.6rem 1.35rem;
   position: relative;
   background: linear-gradient(90deg, var(--surface) 1px, transparent 1px) 0 0 / 10% 100%, var(--paper);
 }
