@@ -19,7 +19,10 @@ const featuredProjects: Project[] = [
     year: '2026',
     story: 'Open-source headphone tuning for games. Adjust both ears together or tune each one separately.',
     description: 'Built the C++ audio engine and Decky plugin, then extended the same engine to experimental desktop apps for macOS, Windows, and Linux.',
-    detailsLink: { label: 'Read the engineering notes', href: '/ear-tuner/engineering' },
+    detailLinks: [
+      { label: 'Engineering notes', href: '/ear-tuner/engineering' },
+      { label: 'Research', href: '/ear-tuner/research' },
+    ],
     tags: ['Open Source', 'Decky', 'Accessibility', 'C++', 'DSP'],
     category: 'Open Source',
     image: '/ear-tuner/cover.svg',

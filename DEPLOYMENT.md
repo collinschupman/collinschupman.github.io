@@ -46,7 +46,7 @@ git push -u origin main
 
 1. Go to your repository settings → **Pages**
 2. Under "Build and deployment", select **GitHub Actions** as the source
-3. The workflow will run automatically and deploy your site
+3. Pull requests to `main` run lint and a production build on Node.js 24. Only pushes to `main` publish the site after both checks pass.
 
 Your portfolio will be live at: `https://yourusername.github.io`
 

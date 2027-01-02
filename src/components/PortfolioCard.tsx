@@ -11,12 +11,12 @@ export interface PortfolioCardProps {
   link: string
   tags?: string[]
   recognition?: { label: string; href: string }
-  detailsLink?: { label: string; href: string }
+  detailLinks?: { label: string; href: string }[]
   action?: string
 }
 
 export default function PortfolioCard({
-  title, year, story, description, image, imageBackground, imageFit = 'contain', link, tags, recognition, detailsLink, action,
+  title, year, story, description, image, imageBackground, imageFit = 'contain', link, tags, recognition, detailLinks, action,
 }: PortfolioCardProps) {
   const external = /^https?:\/\//.test(link)
   return (
@@ -34,9 +34,11 @@ export default function PortfolioCard({
       <span className="card-year">{year}</span>
       {story && <p className="card-story">{story}</p>}
       <p>{description}</p>
-      {detailsLink && (
-        <span className="card-details">
-          <a href={detailsLink.href}>{detailsLink.label} →</a>
+      {detailLinks && (
+        <span className="card-details flex flex-wrap justify-center gap-x-5 gap-y-2">
+          {detailLinks.map(({ href, label }) => (
+            <a key={href} href={href}>{label} →</a>
+          ))}
         </span>
       )}
       {recognition && (
